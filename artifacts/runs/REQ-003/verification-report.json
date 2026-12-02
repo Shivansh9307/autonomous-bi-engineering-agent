@@ -1,0 +1,913 @@
+{
+  "schema_version": "1.0",
+  "req_id": "REQ-003",
+  "generated_at": "2026-11-27T12:48:08.060712+00:00",
+  "git_branch": "feat/req-003-messy-finance-ap",
+  "git_tree_sha": "66d9d9aa6973a06ca57236cfafedc00a27f45712",
+  "overall_status": "PASS",
+  "gates": [
+    {
+      "gate_id": "G0",
+      "name": "Raw Data Profiling & Staging Reconciliation",
+      "status": "PASS",
+      "duration_ms": 1565,
+      "summary": "Profiled 7 raw file(s), reconciled 7 staged table(s) with 0 unresolved defects",
+      "metrics": {
+        "files_profiled": 7,
+        "raw_defects_detected": 27,
+        "policy_questions_count": 8,
+        "tables_reconciled": 7,
+        "tables_passed": 7
+      },
+      "findings": [],
+      "artifacts": [
+        "artifacts/runs/REQ-003/data-profile.json",
+        "artifacts/runs/REQ-003/data-profile.md"
+      ]
+    },
+    {
+      "gate_id": "G1",
+      "name": "Design Contract",
+      "status": "PASS",
+      "duration_ms": 64,
+      "summary": "Validated 2 facts, 5 dims, 20 KPIs, 4 RLS roles",
+      "metrics": {
+        "req_id": "REQ-003",
+        "fact_count": 2,
+        "dimension_count": 5,
+        "relationship_count": 8,
+        "kpi_count": 20,
+        "rls_role_count": 4,
+        "pbip_path": "pbi/CorporateFinanceAP",
+        "semantic_model_path": "pbi/CorporateFinanceAP/CorporateFinanceAP.SemanticModel",
+        "report_path": "pbi/CorporateFinanceAP/CorporateFinanceAP.Report",
+        "ground_truth_path": "data/finance_ap/ground_truth/expected_metrics.json",
+        "desktop_report_name": "CorporateFinanceAP",
+        "measure_display_table": "_Measures",
+        "rls_role_names": [
+          "BU_NorthAmerica",
+          "BU_Europe",
+          "BU_APAC",
+          "Dynamic_Approver"
+        ],
+        "report_page_slugs": [
+          "AP_Executive_Overview",
+          "Vendor_And_Credits",
+          "Cost_Center_Controls"
+        ]
+      },
+      "findings": [],
+      "artifacts": []
+    },
+    {
+      "gate_id": "G2",
+      "name": "PBIP & TMDL Structure",
+      "status": "PASS",
+      "duration_ms": 2575,
+      "summary": "PBIP clean and TE2 loaded 8 table(s)",
+      "metrics": {
+        "pbip_errors": 0,
+        "pbip_warnings": 0,
+        "tmdl_ok": true,
+        "table_count": 8
+      },
+      "findings": [],
+      "artifacts": []
+    },
+    {
+      "gate_id": "G3",
+      "name": "BPA & VertiPaq Audit",
+      "status": "PASS",
+      "duration_ms": 7583,
+      "summary": "BPA errors=0, warnings=0, vpax_ok=True",
+      "metrics": {
+        "bpa_errors": 0,
+        "bpa_warnings": 0,
+        "bpa_total_violations": 0,
+        "vpax_skipped": false,
+        "vpax": {
+          "table_count": 8,
+          "column_count": 70,
+          "total_rows": 11588,
+          "total_size_bytes": 780135,
+          "top_columns": [
+            {
+              "table": "FactAPInvoices",
+              "column": "InvoiceID",
+              "total_size_bytes": 73773,
+              "cardinality": 1500
+            },
+            {
+              "table": "DimDate",
+              "column": "Date",
+              "total_size_bytes": 53448,
+              "cardinality": 1096
+            },
+            {
+              "table": "FactAPInvoices",
+              "column": "PostingDateKey",
+              "total_size_bytes": 24812,
+              "cardinality": 835
+            },
+            {
+              "table": "DimVendor",
+              "column": "VendorName",
+              "total_size_bytes": 19756,
+              "cardinality": 41
+            },
+            {
+              "table": "DimDate",
+              "column": "YearMonth",
+              "total_size_bytes": 19248,
+              "cardinality": 36
+            }
+          ]
+        }
+      },
+      "findings": [],
+      "artifacts": [
+        "artifacts/runs/REQ-003/model.vpax"
+      ]
+    },
+    {
+      "gate_id": "G4",
+      "name": "Live DAX Reconciliation & Perf",
+      "status": "PASS",
+      "duration_ms": 52451,
+      "summary": "Reconciled 67 DAX assertion(s) within +/-0.01",
+      "metrics": {
+        "assertions_checked": 67,
+        "checks": [
+          {
+            "scope": "overall",
+            "metric": "InvoiceRows",
+            "expected": 3500.0,
+            "actual": 3500.0,
+            "diff": 0.0,
+            "status": "PASS"
+          },
+          {
+            "scope": "overall",
+            "metric": "BudgetRows",
+            "expected": 6912.0,
+            "actual": 6912.0,
+            "diff": 0.0,
+            "status": "PASS"
+          },
+          {
+            "scope": "overall",
+            "metric": "DistinctInvoices",
+            "expected": 1500.0,
+            "actual": 1500.0,
+            "diff": 0.0,
+            "status": "PASS"
+          },
+          {
+            "scope": "overall",
+            "metric": "GrossInvoiceSpend",
+            "expected": 35107977.25,
+            "actual": 35107977.25,
+            "diff": 0.0,
+            "status": "PASS"
+          },
+          {
+            "scope": "overall",
+            "metric": "CreditMemoAmount",
+            "expected": -1600086.41,
+            "actual": -1600086.41,
+            "diff": 0.0,
+            "status": "PASS"
+          },
+          {
+            "scope": "overall",
+            "metric": "NetAPSpend",
+            "expected": 33507890.84,
+            "actual": 33507890.84,
+            "diff": 0.0,
+            "status": "PASS"
+          },
+          {
+            "scope": "overall",
+            "metric": "PreTaxSpend",
+            "expected": 31562978.69,
+            "actual": 31562978.69,
+            "diff": 0.0,
+            "status": "PASS"
+          },
+          {
+            "scope": "overall",
+            "metric": "TaxSpend",
+            "expected": 1944912.15,
+            "actual": 1944912.15,
+            "diff": 0.0,
+            "status": "PASS"
+          },
+          {
+            "scope": "overall",
+            "metric": "AverageInvoiceValue",
+            "expected": 22338.59,
+            "actual": 22338.5939,
+            "diff": 0.0039,
+            "status": "PASS"
+          },
+          {
+            "scope": "overall",
+            "metric": "CreditMemoRatePct",
+            "expected": 0.045576,
+            "actual": 0.045576149221185906,
+            "diff": 0.0,
+            "status": "PASS"
+          },
+          {
+            "scope": "overall",
+            "metric": "BudgetSpend",
+            "expected": 70556530.15,
+            "actual": 70556530.15,
+            "diff": 0.0,
+            "status": "PASS"
+          },
+          {
+            "scope": "overall",
+            "metric": "BudgetVariance",
+            "expected": 37048639.31,
+            "actual": 37048639.31,
+            "diff": 0.0,
+            "status": "PASS"
+          },
+          {
+            "scope": "overall",
+            "metric": "BudgetVariancePct",
+            "expected": 0.525092,
+            "actual": 0.5250915716977048,
+            "diff": 0.0,
+            "status": "PASS"
+          },
+          {
+            "scope": "overall",
+            "metric": "OnTimePaymentPct",
+            "expected": 0.459936,
+            "actual": 0.4599358974358974,
+            "diff": 0.0,
+            "status": "PASS"
+          },
+          {
+            "scope": "overall",
+            "metric": "OverdueExposure",
+            "expected": 693570.31,
+            "actual": 693570.31,
+            "diff": 0.0,
+            "status": "PASS"
+          },
+          {
+            "scope": "overall",
+            "metric": "ThreeWayMatchPct",
+            "expected": 0.760286,
+            "actual": 0.7602857142857142,
+            "diff": 0.0,
+            "status": "PASS"
+          },
+          {
+            "scope": "overall",
+            "metric": "ExceptionRatePct",
+            "expected": 0.058857,
+            "actual": 0.05885714285714286,
+            "diff": 0.0,
+            "status": "PASS"
+          },
+          {
+            "scope": "year:2024",
+            "metric": "NetAPSpend",
+            "expected": 11148171.71,
+            "actual": 11148171.71,
+            "diff": 0.0,
+            "status": "PASS"
+          },
+          {
+            "scope": "year:2024",
+            "metric": "GrossInvoiceSpend",
+            "expected": 11645006.76,
+            "actual": 11645006.76,
+            "diff": 0.0,
+            "status": "PASS"
+          },
+          {
+            "scope": "year:2024",
+            "metric": "CreditMemoAmount",
+            "expected": -496835.05,
+            "actual": -496835.05,
+            "diff": 0.0,
+            "status": "PASS"
+          },
+          {
+            "scope": "year:2024",
+            "metric": "BudgetSpend",
+            "expected": 22206847.32,
+            "actual": 22206847.32,
+            "diff": 0.0,
+            "status": "PASS"
+          },
+          {
+            "scope": "year:2025",
+            "metric": "NetAPSpend",
+            "expected": 10686139.56,
+            "actual": 10686139.56,
+            "diff": 0.0,
+            "status": "PASS"
+          },
+          {
+            "scope": "year:2025",
+            "metric": "GrossInvoiceSpend",
+            "expected": 11204371.62,
+            "actual": 11204371.62,
+            "diff": 0.0,
+            "status": "PASS"
+          },
+          {
+            "scope": "year:2025",
+            "metric": "CreditMemoAmount",
+            "expected": -518232.06,
+            "actual": -518232.06,
+            "diff": 0.0,
+            "status": "PASS"
+          },
+          {
+            "scope": "year:2025",
+            "metric": "BudgetSpend",
+            "expected": 23415806.69,
+            "actual": 23415806.69,
+            "diff": 0.0,
+            "status": "PASS"
+          },
+          {
+            "scope": "year:2025",
+            "metric": "NetSpendPY",
+            "expected": 11148171.71,
+            "actual": 11148171.71,
+            "diff": 0.0,
+            "status": "PASS"
+          },
+          {
+            "scope": "year:2025",
+            "metric": "NetSpendYoY",
+            "expected": -462032.15,
+            "actual": -462032.15,
+            "diff": 0.0,
+            "status": "PASS"
+          },
+          {
+            "scope": "year:2026",
+            "metric": "NetAPSpend",
+            "expected": 11673579.57,
+            "actual": 11673579.57,
+            "diff": 0.0,
+            "status": "PASS"
+          },
+          {
+            "scope": "year:2026",
+            "metric": "GrossInvoiceSpend",
+            "expected": 12258598.87,
+            "actual": 12258598.87,
+            "diff": 0.0,
+            "status": "PASS"
+          },
+          {
+            "scope": "year:2026",
+            "metric": "CreditMemoAmount",
+            "expected": -585019.3,
+            "actual": -585019.3,
+            "diff": 0.0,
+            "status": "PASS"
+          },
+          {
+            "scope": "year:2026",
+            "metric": "BudgetSpend",
+            "expected": 24933876.14,
+            "actual": 24933876.14,
+            "diff": 0.0,
+            "status": "PASS"
+          },
+          {
+            "scope": "year:2026",
+            "metric": "NetSpendPY",
+            "expected": 10686139.56,
+            "actual": 10686139.56,
+            "diff": 0.0,
+            "status": "PASS"
+          },
+          {
+            "scope": "year:2026",
+            "metric": "NetSpendYoY",
+            "expected": 987440.01,
+            "actual": 987440.01,
+            "diff": 0.0,
+            "status": "PASS"
+          },
+          {
+            "scope": "business_unit:APAC",
+            "metric": "RowCount",
+            "expected": 875.0,
+            "actual": 875.0,
+            "diff": 0.0,
+            "status": "PASS"
+          },
+          {
+            "scope": "business_unit:APAC",
+            "metric": "NetAPSpend",
+            "expected": 8361811.83,
+            "actual": 8361811.83,
+            "diff": 0.0,
+            "status": "PASS"
+          },
+          {
+            "scope": "business_unit:APAC",
+            "metric": "GrossInvoiceSpend",
+            "expected": 8785924.8,
+            "actual": 8785924.8,
+            "diff": 0.0,
+            "status": "PASS"
+          },
+          {
+            "scope": "business_unit:APAC",
+            "metric": "CreditMemoAmount",
+            "expected": -424112.97,
+            "actual": -424112.97,
+            "diff": 0.0,
+            "status": "PASS"
+          },
+          {
+            "scope": "business_unit:APAC",
+            "metric": "BudgetSpend",
+            "expected": 17688869.3,
+            "actual": 17688869.3,
+            "diff": 0.0,
+            "status": "PASS"
+          },
+          {
+            "scope": "business_unit:Europe",
+            "metric": "RowCount",
+            "expected": 918.0,
+            "actual": 918.0,
+            "diff": 0.0,
+            "status": "PASS"
+          },
+          {
+            "scope": "business_unit:Europe",
+            "metric": "NetAPSpend",
+            "expected": 8592639.08,
+            "actual": 8592639.08,
+            "diff": 0.0,
+            "status": "PASS"
+          },
+          {
+            "scope": "business_unit:Europe",
+            "metric": "GrossInvoiceSpend",
+            "expected": 9041912.79,
+            "actual": 9041912.79,
+            "diff": 0.0,
+            "status": "PASS"
+          },
+          {
+            "scope": "business_unit:Europe",
+            "metric": "CreditMemoAmount",
+            "expected": -449273.71,
+            "actual": -449273.71,
+            "diff": 0.0,
+            "status": "PASS"
+          },
+          {
+            "scope": "business_unit:Europe",
+            "metric": "BudgetSpend",
+            "expected": 17484289.3,
+            "actual": 17484289.3,
+            "diff": 0.0,
+            "status": "PASS"
+          },
+          {
+            "scope": "business_unit:North America",
+            "metric": "RowCount",
+            "expected": 768.0,
+            "actual": 768.0,
+            "diff": 0.0,
+            "status": "PASS"
+          },
+          {
+            "scope": "business_unit:North America",
+            "metric": "NetAPSpend",
+            "expected": 7267306.79,
+            "actual": 7267306.79,
+            "diff": 0.0,
+            "status": "PASS"
+          },
+          {
+            "scope": "business_unit:North America",
+            "metric": "GrossInvoiceSpend",
+            "expected": 7655351.83,
+            "actual": 7655351.83,
+            "diff": 0.0,
+            "status": "PASS"
+          },
+          {
+            "scope": "business_unit:North America",
+            "metric": "CreditMemoAmount",
+            "expected": -388045.04,
+            "actual": -388045.04,
+            "diff": 0.0,
+            "status": "PASS"
+          },
+          {
+            "scope": "business_unit:North America",
+            "metric": "BudgetSpend",
+            "expected": 17686519.42,
+            "actual": 17686519.42,
+            "diff": 0.0,
+            "status": "PASS"
+          },
+          {
+            "scope": "business_unit:Shared Services",
+            "metric": "RowCount",
+            "expected": 851.0,
+            "actual": 851.0,
+            "diff": 0.0,
+            "status": "PASS"
+          },
+          {
+            "scope": "business_unit:Shared Services",
+            "metric": "NetAPSpend",
+            "expected": 8180391.04,
+            "actual": 8180391.04,
+            "diff": 0.0,
+            "status": "PASS"
+          },
+          {
+            "scope": "business_unit:Shared Services",
+            "metric": "GrossInvoiceSpend",
+            "expected": 8519045.73,
+            "actual": 8519045.73,
+            "diff": 0.0,
+            "status": "PASS"
+          },
+          {
+            "scope": "business_unit:Shared Services",
+            "metric": "CreditMemoAmount",
+            "expected": -338654.69,
+            "actual": -338654.69,
+            "diff": 0.0,
+            "status": "PASS"
+          },
+          {
+            "scope": "business_unit:Shared Services",
+            "metric": "BudgetSpend",
+            "expected": 17696852.13,
+            "actual": 17696852.13,
+            "diff": 0.0,
+            "status": "PASS"
+          },
+          {
+            "scope": "business_unit:Unknown",
+            "metric": "RowCount",
+            "expected": 88.0,
+            "actual": 88.0,
+            "diff": 0.0,
+            "status": "PASS"
+          },
+          {
+            "scope": "business_unit:Unknown",
+            "metric": "NetAPSpend",
+            "expected": 1105742.1,
+            "actual": 1105742.1,
+            "diff": 0.0,
+            "status": "PASS"
+          },
+          {
+            "scope": "business_unit:Unknown",
+            "metric": "GrossInvoiceSpend",
+            "expected": 1105742.1,
+            "actual": 1105742.1,
+            "diff": 0.0,
+            "status": "PASS"
+          },
+          {
+            "scope": "business_unit:Unknown",
+            "metric": "CreditMemoAmount",
+            "expected": 0.0,
+            "actual": 0.0,
+            "diff": 0.0,
+            "status": "PASS"
+          },
+          {
+            "scope": "business_unit:Unknown",
+            "metric": "BudgetSpend",
+            "expected": 0.0,
+            "actual": 0.0,
+            "diff": 0.0,
+            "status": "PASS"
+          },
+          {
+            "scope": "audit",
+            "metric": "AccountingIdentity_NetEqGrossPlusCreditMemo",
+            "expected": 33507890.84,
+            "actual": 33507890.84,
+            "diff": 0.0,
+            "status": "PASS"
+          },
+          {
+            "scope": "audit",
+            "metric": "AccountingIdentity_NetEqPreTaxPlusTax",
+            "expected": 33507890.84,
+            "actual": 33507890.84,
+            "diff": 0.0,
+            "status": "PASS"
+          },
+          {
+            "scope": "cross_grain",
+            "metric": "BudgetByVendor",
+            "expected": null,
+            "actual": null,
+            "diff": 0.0,
+            "status": "PASS"
+          },
+          {
+            "scope": "cross_grain",
+            "metric": "BudgetByApprover",
+            "expected": null,
+            "actual": null,
+            "diff": 0.0,
+            "status": "PASS"
+          },
+          {
+            "scope": "cross_grain",
+            "metric": "VarianceByVendor",
+            "expected": null,
+            "actual": null,
+            "diff": 0.0,
+            "status": "PASS"
+          },
+          {
+            "scope": "no_actuals",
+            "metric": "NoActualsBudget",
+            "expected": 70556530.15,
+            "actual": 70556530.15,
+            "diff": 0.0,
+            "status": "PASS"
+          },
+          {
+            "scope": "no_actuals",
+            "metric": "NoActualsVarianceIsBlank",
+            "expected": null,
+            "actual": null,
+            "diff": 0.0,
+            "status": "PASS"
+          },
+          {
+            "scope": "no_actuals",
+            "metric": "NoActualsStatus",
+            "expected": "No Actuals",
+            "actual": "No Actuals",
+            "diff": 0.0,
+            "status": "PASS"
+          },
+          {
+            "scope": "cross_grain",
+            "metric": "NoBudgetStatus",
+            "expected": "No Budget",
+            "actual": "No Budget",
+            "diff": 0.0,
+            "status": "PASS"
+          },
+          {
+            "scope": "future_period",
+            "metric": "FuturePeriodCheck",
+            "expected": "N/A",
+            "actual": null,
+            "diff": null,
+            "status": "SKIP"
+          }
+        ],
+        "future_period_check": {
+          "status": "SKIP",
+          "max_date_marker": 20261231,
+          "max_actuals_marker": 20261231,
+          "reason": "'DimDate'[DateKey] max (20261231) has no dates beyond MAX('FactAPInvoices'[PostingDateKey]) (20261231); future-period check skipped (N/A)."
+        },
+        "performance": {
+          "benchmark_skipped": false,
+          "cold_budget_ms": 1500,
+          "warm_budget_ms": 500,
+          "cold_avg_ms": 17.5,
+          "warm_avg_ms": 15.67,
+          "cold_max_ms": 19.0,
+          "warm_max_ms": 20.0
+        }
+      },
+      "findings": [
+        {
+          "severity": "info",
+          "code": "G4_FUTURE_PERIOD_CHECK_SKIPPED",
+          "message": "'DimDate'[DateKey] max (20261231) has no dates beyond MAX('FactAPInvoices'[PostingDateKey]) (20261231); future-period check skipped (N/A).",
+          "location": null
+        }
+      ],
+      "artifacts": [
+        "artifacts/runs/REQ-003/benchmark_results.csv"
+      ]
+    },
+    {
+      "gate_id": "G5",
+      "name": "Live RLS Impersonation",
+      "status": "PASS",
+      "duration_ms": 21149,
+      "summary": "Verified 8 RLS impersonation scenario(s) with zero leakage",
+      "metrics": {
+        "fact_tables": [
+          "FactAPInvoices",
+          "FactAPBudget"
+        ],
+        "scenarios_tested": 8,
+        "matrix": [
+          {
+            "role": "BU_NorthAmerica",
+            "type": "static",
+            "principal": null,
+            "fact_counts": {
+              "FactAPInvoices": 768,
+              "FactAPBudget": 1728
+            },
+            "kpis": {
+              "NetAPSpend": 7267306.79,
+              "BudgetSpend": 17686519.42
+            },
+            "scope_visible": "North America",
+            "status": "PASS"
+          },
+          {
+            "role": "BU_Europe",
+            "type": "static",
+            "principal": null,
+            "fact_counts": {
+              "FactAPInvoices": 918,
+              "FactAPBudget": 1728
+            },
+            "kpis": {
+              "NetAPSpend": 8592639.08,
+              "BudgetSpend": 17484289.3
+            },
+            "scope_visible": "Europe",
+            "status": "PASS"
+          },
+          {
+            "role": "BU_APAC",
+            "type": "static",
+            "principal": null,
+            "fact_counts": {
+              "FactAPInvoices": 875,
+              "FactAPBudget": 1728
+            },
+            "kpis": {
+              "NetAPSpend": 8361811.83,
+              "BudgetSpend": 17688869.3
+            },
+            "scope_visible": "APAC",
+            "status": "PASS"
+          },
+          {
+            "role": "Dynamic_Approver",
+            "type": "dynamic",
+            "principal": "<local_user>",
+            "impersonation_mode": "local_upn_fail_closed",
+            "fact_counts": {},
+            "expected_fact_counts": {
+              "FactAPInvoices": 0,
+              "FactAPBudget": 0
+            },
+            "kpis": {},
+            "status": "PASS"
+          },
+          {
+            "role": "Dynamic_Approver",
+            "type": "dynamic",
+            "principal": "claire.na@finco.example",
+            "impersonation_mode": "custom_data_fallback",
+            "fact_counts": {
+              "FactAPInvoices": 391
+            },
+            "expected_fact_counts": {
+              "FactAPInvoices": 391,
+              "FactAPBudget": 0
+            },
+            "kpis": {
+              "NetAPSpend": 3720202.71
+            },
+            "status": "PASS"
+          },
+          {
+            "role": "Dynamic_Approver",
+            "type": "dynamic",
+            "principal": "diego.eu@finco.example",
+            "impersonation_mode": "custom_data_fallback",
+            "fact_counts": {
+              "FactAPInvoices": 458
+            },
+            "expected_fact_counts": {
+              "FactAPInvoices": 458,
+              "FactAPBudget": 0
+            },
+            "kpis": {
+              "NetAPSpend": 4286439.03
+            },
+            "status": "PASS"
+          },
+          {
+            "role": "Dynamic_Approver",
+            "type": "dynamic",
+            "principal": "priya.apac@finco.example",
+            "impersonation_mode": "custom_data_fallback",
+            "fact_counts": {
+              "FactAPInvoices": 440
+            },
+            "expected_fact_counts": {
+              "FactAPInvoices": 440,
+              "FactAPBudget": 0
+            },
+            "kpis": {
+              "NetAPSpend": 4245422.11
+            },
+            "status": "PASS"
+          },
+          {
+            "role": "Dynamic_Approver",
+            "type": "dynamic",
+            "principal": "unauthorized.user@finco.example",
+            "impersonation_mode": "custom_data_fallback",
+            "fact_counts": {},
+            "expected_fact_counts": {
+              "FactAPInvoices": 0,
+              "FactAPBudget": 0
+            },
+            "kpis": {
+              "NetAPSpend": 0.0
+            },
+            "status": "PASS"
+          }
+        ]
+      },
+      "findings": [],
+      "artifacts": []
+    },
+    {
+      "gate_id": "G6",
+      "name": "Report QA & Desktop Render",
+      "status": "PASS",
+      "duration_ms": 15767,
+      "summary": "pbir validate passed (3 screenshot(s))",
+      "metrics": {
+        "pbir_exit_code": 0,
+        "offline": false,
+        "page_count": 3,
+        "visuals_per_page": {
+          "AP Executive Overview": 8,
+          "Vendor & Credit Analysis": 8,
+          "Cost Center & Controls": 8
+        },
+        "screenshot_count": 3,
+        "screenshots": [
+          {
+            "path": "artifacts/runs/REQ-003/screenshots/AP Executive Overview.png",
+            "size_bytes": 103126,
+            "page_name": "AP Executive Overview"
+          },
+          {
+            "path": "artifacts/runs/REQ-003/screenshots/Cost Center & Controls.png",
+            "size_bytes": 98720,
+            "page_name": "Cost Center & Controls"
+          },
+          {
+            "path": "artifacts/runs/REQ-003/screenshots/Vendor & Credit Analysis.png",
+            "size_bytes": 99141,
+            "page_name": "Vendor & Credit Analysis"
+          }
+        ]
+      },
+      "findings": [],
+      "artifacts": [
+        "artifacts/runs/REQ-003/screenshots/AP Executive Overview.png",
+        "artifacts/runs/REQ-003/screenshots/Cost Center & Controls.png",
+        "artifacts/runs/REQ-003/screenshots/Vendor & Credit Analysis.png"
+      ]
+    },
+    {
+      "gate_id": "G7",
+      "name": "Git Governance & Tree Binding",
+      "status": "PASS",
+      "duration_ms": 379,
+      "summary": "Branch 'feat/req-003-messy-finance-ap', tree=66d9d9aa69, staged=89 file(s)",
+      "metrics": {
+        "branch": "feat/req-003-messy-finance-ap",
+        "staged_tree_sha": "66d9d9aa6973a06ca57236cfafedc00a27f45712",
+        "staged_file_count": 89,
+        "pbi_staged": true
+      },
+      "findings": [],
+      "artifacts": []
+    }
+  ]
+}

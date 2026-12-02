@@ -1,0 +1,8 @@
+EVALUATE
+SUMMARIZECOLUMNS(
+    'DimCostCenter'[BusinessUnit],
+    'DimDate'[Year],
+    "NetAPSpend", [Net AP Spend],
+    "BudgetVariancePct", [Budget Variance %],
+    "ThreeWayMatchPct", [Three-Way Match %]
+)

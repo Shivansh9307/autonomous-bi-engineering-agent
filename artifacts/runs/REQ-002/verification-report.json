@@ -1,0 +1,146 @@
+{
+  "schema_version": "1.0",
+  "req_id": "REQ-002",
+  "generated_at": "2026-11-27T00:11:48.613607+00:00",
+  "git_branch": "feat/v2-domain-agnostic-pipeline",
+  "git_tree_sha": "8cf922c6c5efb4917bacd89cd5944ac3a3c44d28",
+  "overall_status": "PASS",
+  "gates": [
+    {
+      "gate_id": "G0",
+      "name": "Raw Data Profiling & Staging Reconciliation",
+      "status": "SKIP",
+      "duration_ms": 50,
+      "summary": "No messy-data staging contract configured; Gate G0 skipped.",
+      "metrics": {},
+      "findings": [],
+      "artifacts": []
+    },
+    {
+      "gate_id": "G1",
+      "name": "Design Contract",
+      "status": "PASS",
+      "duration_ms": 50,
+      "summary": "Validated 2 facts, 5 dims, 20 KPIs, 4 RLS roles",
+      "metrics": {
+        "req_id": "REQ-002",
+        "fact_count": 2,
+        "dimension_count": 5,
+        "relationship_count": 7,
+        "kpi_count": 20,
+        "rls_role_count": 4,
+        "pbip_path": "pbi/EnterpriseSales",
+        "semantic_model_path": "pbi/EnterpriseSales/EnterpriseSales.SemanticModel",
+        "report_path": "pbi/EnterpriseSales/EnterpriseSales.Report",
+        "ground_truth_path": "data/ground_truth/expected_metrics.json",
+        "desktop_report_name": "EnterpriseSales",
+        "measure_display_table": "_Measures",
+        "rls_role_names": [
+          "Region_NA",
+          "Region_EMEA",
+          "Region_APAC",
+          "Dynamic_SalesRep"
+        ],
+        "report_page_slugs": [
+          "Executive_Overview",
+          "Regional_Margin_Analysis",
+          "Product_Detail",
+          "Customer_Discounts"
+        ]
+      },
+      "findings": [],
+      "artifacts": []
+    },
+    {
+      "gate_id": "G2",
+      "name": "PBIP & TMDL Structure",
+      "status": "PASS",
+      "duration_ms": 2588,
+      "summary": "PBIP clean and TE2 loaded 8 table(s)",
+      "metrics": {
+        "pbip_errors": 0,
+        "pbip_warnings": 0,
+        "tmdl_ok": true,
+        "table_count": 8
+      },
+      "findings": [],
+      "artifacts": []
+    },
+    {
+      "gate_id": "G3",
+      "name": "BPA & VertiPaq Audit",
+      "status": "PASS",
+      "duration_ms": 2078,
+      "summary": "BPA errors=0, warnings=0",
+      "metrics": {
+        "bpa_errors": 0,
+        "bpa_warnings": 0,
+        "bpa_total_violations": 0,
+        "vpax_skipped": true
+      },
+      "findings": [],
+      "artifacts": []
+    },
+    {
+      "gate_id": "G4",
+      "name": "Live DAX Reconciliation & Perf",
+      "status": "SKIP",
+      "duration_ms": 0,
+      "summary": "Skipped in --offline mode (requires live Power BI Desktop engine)",
+      "metrics": {},
+      "findings": [],
+      "artifacts": []
+    },
+    {
+      "gate_id": "G5",
+      "name": "Live RLS Impersonation",
+      "status": "SKIP",
+      "duration_ms": 64,
+      "summary": "Offline RLS contract audit passed (4 role(s), 0 cross-fact leaks); live ADOMD impersonation skipped",
+      "metrics": {
+        "offline": true,
+        "roles_audited": 4,
+        "live_impersonation_skipped": true
+      },
+      "findings": [],
+      "artifacts": []
+    },
+    {
+      "gate_id": "G6",
+      "name": "Report QA & Desktop Render",
+      "status": "PASS",
+      "duration_ms": 2819,
+      "summary": "pbir validate passed (0 screenshot(s))",
+      "metrics": {
+        "pbir_exit_code": 0,
+        "offline": true,
+        "page_count": 4,
+        "visuals_per_page": {
+          "Executive Overview": 11,
+          "Regional Margin Analysis": 11,
+          "Product Detail": 11,
+          "Customer & Discounts": 11
+        },
+        "screenshot_count": 0,
+        "screenshots": []
+      },
+      "findings": [],
+      "artifacts": []
+    },
+    {
+      "gate_id": "G7",
+      "name": "Git Governance & Tree Binding",
+      "status": "PASS",
+      "duration_ms": 375,
+      "summary": "Branch 'feat/v2-domain-agnostic-pipeline', tree=8cf922c6c5, staged=1 file(s)",
+      "metrics": {
+        "branch": "feat/v2-domain-agnostic-pipeline",
+        "staged_tree_sha": "8cf922c6c5efb4917bacd89cd5944ac3a3c44d28",
+        "staged_file_count": 1,
+        "pbi_staged": false
+      },
+      "findings": [],
+      "artifacts": []
+    }
+  ]
+}
