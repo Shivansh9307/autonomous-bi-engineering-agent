@@ -1,0 +1,772 @@
+{
+  "schema_version": "1.0",
+  "req_id": "REQ-002",
+  "generated_at": "2026-12-04T16:22:07.155067+00:00",
+  "git_branch": "evidence/req-003-run",
+  "git_tree_sha": "ee223f197ba3d6aadd5db6ef18201c3754e74a27",
+  "overall_status": "PASS",
+  "gates": [
+    {
+      "gate_id": "G0",
+      "name": "Raw Data Profiling & Staging Reconciliation",
+      "status": "SKIP",
+      "duration_ms": 25,
+      "summary": "No messy-data staging contract configured; Gate G0 skipped.",
+      "metrics": {},
+      "findings": [],
+      "artifacts": []
+    },
+    {
+      "gate_id": "G1",
+      "name": "Design Contract",
+      "status": "PASS",
+      "duration_ms": 26,
+      "summary": "Validated 2 facts, 5 dims, 20 KPIs, 4 RLS roles",
+      "metrics": {
+        "req_id": "REQ-002",
+        "fact_count": 2,
+        "dimension_count": 5,
+        "relationship_count": 7,
+        "kpi_count": 20,
+        "rls_role_count": 4,
+        "pbip_path": "pbi/EnterpriseSales",
+        "semantic_model_path": "pbi/EnterpriseSales/EnterpriseSales.SemanticModel",
+        "report_path": "pbi/EnterpriseSales/EnterpriseSales.Report",
+        "ground_truth_path": "data/ground_truth/expected_metrics.json",
+        "desktop_report_name": "EnterpriseSales",
+        "measure_display_table": "_Measures",
+        "rls_role_names": [
+          "Region_NA",
+          "Region_EMEA",
+          "Region_APAC",
+          "Dynamic_SalesRep"
+        ],
+        "report_page_slugs": [
+          "Executive_Overview",
+          "Regional_Margin_Analysis",
+          "Product_Detail",
+          "Customer_Discounts"
+        ]
+      },
+      "findings": [],
+      "artifacts": []
+    },
+    {
+      "gate_id": "G2",
+      "name": "PBIP & TMDL Structure",
+      "status": "PASS",
+      "duration_ms": 1548,
+      "summary": "PBIP clean and TE2 loaded 8 table(s)",
+      "metrics": {
+        "pbip_errors": 0,
+        "pbip_warnings": 0,
+        "tmdl_ok": true,
+        "table_count": 8
+      },
+      "findings": [],
+      "artifacts": []
+    },
+    {
+      "gate_id": "G3",
+      "name": "BPA & VertiPaq Audit",
+      "status": "PASS",
+      "duration_ms": 6762,
+      "summary": "BPA errors=0, warnings=0, vpax_ok=True",
+      "metrics": {
+        "bpa_errors": 0,
+        "bpa_warnings": 0,
+        "bpa_total_violations": 0,
+        "vpax_skipped": false,
+        "vpax": {
+          "table_count": 8,
+          "column_count": 63,
+          "total_rows": 27124,
+          "total_size_bytes": 21312572,
+          "top_columns": [
+            {
+              "table": "FactSales",
+              "column": "SalesOrderID",
+              "total_size_bytes": 1564592,
+              "cardinality": 12500
+            },
+            {
+              "table": "DimCustomer",
+              "column": "CustomerCode",
+              "total_size_bytes": 1070936,
+              "cardinality": 300
+            },
+            {
+              "table": "DimCustomer",
+              "column": "CustomerName",
+              "total_size_bytes": 1070936,
+              "cardinality": 300
+            },
+            {
+              "table": "DimProduct",
+              "column": "ProductSKU",
+              "total_size_bytes": 1066640,
+              "cardinality": 50
+            },
+            {
+              "table": "DimProduct",
+              "column": "ProductName",
+              "total_size_bytes": 1066640,
+              "cardinality": 50
+            }
+          ]
+        }
+      },
+      "findings": [],
+      "artifacts": [
+        "artifacts/runs/REQ-002/model.vpax"
+      ]
+    },
+    {
+      "gate_id": "G4",
+      "name": "Live DAX Reconciliation & Perf",
+      "status": "PASS",
+      "duration_ms": 49659,
+      "summary": "Reconciled 51 DAX assertion(s) within +/-0.01",
+      "metrics": {
+        "assertions_checked": 51,
+        "checks": [
+          {
+            "scope": "overall",
+            "metric": "SalesRows",
+            "expected": 25000.0,
+            "actual": 25000.0,
+            "diff": 0.0,
+            "status": "PASS"
+          },
+          {
+            "scope": "overall",
+            "metric": "BudgetRows",
+            "expected": 648.0,
+            "actual": 648.0,
+            "diff": 0.0,
+            "status": "PASS"
+          },
+          {
+            "scope": "overall",
+            "metric": "DistinctOrders",
+            "expected": 12500.0,
+            "actual": 12500.0,
+            "diff": 0.0,
+            "status": "PASS"
+          },
+          {
+            "scope": "overall",
+            "metric": "TotalRevenue",
+            "expected": 48744150.82,
+            "actual": 48744150.82,
+            "diff": 0.0,
+            "status": "PASS"
+          },
+          {
+            "scope": "overall",
+            "metric": "TotalCOGS",
+            "expected": 32269534.96,
+            "actual": 32269534.96,
+            "diff": 0.0,
+            "status": "PASS"
+          },
+          {
+            "scope": "overall",
+            "metric": "GrossMargin",
+            "expected": 16474615.86,
+            "actual": 16474615.86,
+            "diff": 0.0,
+            "status": "PASS"
+          },
+          {
+            "scope": "overall",
+            "metric": "GrossMarginPct",
+            "expected": 0.338,
+            "actual": 0.3379813902356541,
+            "diff": 0.000019,
+            "status": "PASS"
+          },
+          {
+            "scope": "overall",
+            "metric": "TotalUnits",
+            "expected": 113110.0,
+            "actual": 113110.0,
+            "diff": 0.0,
+            "status": "PASS"
+          },
+          {
+            "scope": "overall",
+            "metric": "TotalDiscount",
+            "expected": 4373690.08,
+            "actual": 4373690.08,
+            "diff": 0.0,
+            "status": "PASS"
+          },
+          {
+            "scope": "overall",
+            "metric": "AverageOrderValue",
+            "expected": 3899.53,
+            "actual": 3899.5321,
+            "diff": 0.0021,
+            "status": "PASS"
+          },
+          {
+            "scope": "overall",
+            "metric": "BudgetRevenue",
+            "expected": 49390714.25,
+            "actual": 49390714.25,
+            "diff": 0.0,
+            "status": "PASS"
+          },
+          {
+            "scope": "overall",
+            "metric": "BudgetVariance",
+            "expected": -646563.43,
+            "actual": -646563.43,
+            "diff": 0.0,
+            "status": "PASS"
+          },
+          {
+            "scope": "overall",
+            "metric": "BudgetVariancePct",
+            "expected": -0.0131,
+            "actual": -0.013090789226640916,
+            "diff": 9e-6,
+            "status": "PASS"
+          },
+          {
+            "scope": "overall",
+            "metric": "GrossRevenue",
+            "expected": 53117840.9,
+            "actual": 53117840.9,
+            "diff": 0.0,
+            "status": "PASS"
+          },
+          {
+            "scope": "overall",
+            "metric": "DiscountRatePct",
+            "expected": 0.0823,
+            "actual": 0.08233937987490753,
+            "diff": 0.000039,
+            "status": "PASS"
+          },
+          {
+            "scope": "overall",
+            "metric": "ActiveCustomers",
+            "expected": 300.0,
+            "actual": 300.0,
+            "diff": 0.0,
+            "status": "PASS"
+          },
+          {
+            "scope": "overall",
+            "metric": "RevenuePerCustomer",
+            "expected": 162480.5,
+            "actual": 162480.5027,
+            "diff": 0.0027,
+            "status": "PASS"
+          },
+          {
+            "scope": "year:2024",
+            "metric": "TotalRevenue",
+            "expected": 13867030.09,
+            "actual": 13867030.09,
+            "diff": 0.0,
+            "status": "PASS"
+          },
+          {
+            "scope": "year:2024",
+            "metric": "GrossMargin",
+            "expected": 4694078.8,
+            "actual": 4694078.8,
+            "diff": 0.0,
+            "status": "PASS"
+          },
+          {
+            "scope": "year:2024",
+            "metric": "BudgetRevenue",
+            "expected": 14130483.83,
+            "actual": 14130483.83,
+            "diff": 0.0,
+            "status": "PASS"
+          },
+          {
+            "scope": "year:2025",
+            "metric": "TotalRevenue",
+            "expected": 16458458.29,
+            "actual": 16458458.29,
+            "diff": 0.0,
+            "status": "PASS"
+          },
+          {
+            "scope": "year:2025",
+            "metric": "GrossMargin",
+            "expected": 5548950.57,
+            "actual": 5548950.57,
+            "diff": 0.0,
+            "status": "PASS"
+          },
+          {
+            "scope": "year:2025",
+            "metric": "BudgetRevenue",
+            "expected": 16591868.28,
+            "actual": 16591868.28,
+            "diff": 0.0,
+            "status": "PASS"
+          },
+          {
+            "scope": "year:2025",
+            "metric": "RevenuePY",
+            "expected": 13867030.09,
+            "actual": 13867030.09,
+            "diff": 0.0,
+            "status": "PASS"
+          },
+          {
+            "scope": "year:2025",
+            "metric": "RevenueYoY",
+            "expected": 2591428.2,
+            "actual": 2591428.2,
+            "diff": 0.0,
+            "status": "PASS"
+          },
+          {
+            "scope": "year:2026",
+            "metric": "TotalRevenue",
+            "expected": 18418662.44,
+            "actual": 18418662.44,
+            "diff": 0.0,
+            "status": "PASS"
+          },
+          {
+            "scope": "year:2026",
+            "metric": "GrossMargin",
+            "expected": 6231586.49,
+            "actual": 6231586.49,
+            "diff": 0.0,
+            "status": "PASS"
+          },
+          {
+            "scope": "year:2026",
+            "metric": "BudgetRevenue",
+            "expected": 18668362.14,
+            "actual": 18668362.14,
+            "diff": 0.0,
+            "status": "PASS"
+          },
+          {
+            "scope": "year:2026",
+            "metric": "RevenuePY",
+            "expected": 16458458.29,
+            "actual": 16458458.29,
+            "diff": 0.0,
+            "status": "PASS"
+          },
+          {
+            "scope": "year:2026",
+            "metric": "RevenueYoY",
+            "expected": 1960204.15,
+            "actual": 1960204.15,
+            "diff": 0.0,
+            "status": "PASS"
+          },
+          {
+            "scope": "region:NA",
+            "metric": "RowCount",
+            "expected": 8349.0,
+            "actual": 8349.0,
+            "diff": 0.0,
+            "status": "PASS"
+          },
+          {
+            "scope": "region:NA",
+            "metric": "TotalRevenue",
+            "expected": 16181846.64,
+            "actual": 16181846.64,
+            "diff": 0.0,
+            "status": "PASS"
+          },
+          {
+            "scope": "region:NA",
+            "metric": "GrossMargin",
+            "expected": 5474168.77,
+            "actual": 5474168.77,
+            "diff": 0.0,
+            "status": "PASS"
+          },
+          {
+            "scope": "region:NA",
+            "metric": "BudgetRevenue",
+            "expected": 16397838.43,
+            "actual": 16397838.43,
+            "diff": 0.0,
+            "status": "PASS"
+          },
+          {
+            "scope": "region:EMEA",
+            "metric": "RowCount",
+            "expected": 8269.0,
+            "actual": 8269.0,
+            "diff": 0.0,
+            "status": "PASS"
+          },
+          {
+            "scope": "region:EMEA",
+            "metric": "TotalRevenue",
+            "expected": 16161392.35,
+            "actual": 16161392.35,
+            "diff": 0.0,
+            "status": "PASS"
+          },
+          {
+            "scope": "region:EMEA",
+            "metric": "GrossMargin",
+            "expected": 5469529.98,
+            "actual": 5469529.98,
+            "diff": 0.0,
+            "status": "PASS"
+          },
+          {
+            "scope": "region:EMEA",
+            "metric": "BudgetRevenue",
+            "expected": 16426171.32,
+            "actual": 16426171.32,
+            "diff": 0.0,
+            "status": "PASS"
+          },
+          {
+            "scope": "region:APAC",
+            "metric": "RowCount",
+            "expected": 8382.0,
+            "actual": 8382.0,
+            "diff": 0.0,
+            "status": "PASS"
+          },
+          {
+            "scope": "region:APAC",
+            "metric": "TotalRevenue",
+            "expected": 16400911.83,
+            "actual": 16400911.83,
+            "diff": 0.0,
+            "status": "PASS"
+          },
+          {
+            "scope": "region:APAC",
+            "metric": "GrossMargin",
+            "expected": 5530917.11,
+            "actual": 5530917.11,
+            "diff": 0.0,
+            "status": "PASS"
+          },
+          {
+            "scope": "region:APAC",
+            "metric": "BudgetRevenue",
+            "expected": 16566704.5,
+            "actual": 16566704.5,
+            "diff": 0.0,
+            "status": "PASS"
+          },
+          {
+            "scope": "audit",
+            "metric": "AccountingIdentity_NetEqGrossMinusDiscount",
+            "expected": 48744150.82,
+            "actual": 48744150.82,
+            "diff": 0.0,
+            "status": "PASS"
+          },
+          {
+            "scope": "cross_grain",
+            "metric": "BudgetByProduct",
+            "expected": null,
+            "actual": null,
+            "diff": 0.0,
+            "status": "PASS"
+          },
+          {
+            "scope": "cross_grain",
+            "metric": "BudgetByCustomer",
+            "expected": null,
+            "actual": null,
+            "diff": 0.0,
+            "status": "PASS"
+          },
+          {
+            "scope": "cross_grain",
+            "metric": "BudgetBySalesRep",
+            "expected": null,
+            "actual": null,
+            "diff": 0.0,
+            "status": "PASS"
+          },
+          {
+            "scope": "cross_grain",
+            "metric": "VarianceByProduct",
+            "expected": null,
+            "actual": null,
+            "diff": 0.0,
+            "status": "PASS"
+          },
+          {
+            "scope": "no_actuals",
+            "metric": "NoActualsBudget",
+            "expected": 49390714.25,
+            "actual": 49390714.25,
+            "diff": 0.0,
+            "status": "PASS"
+          },
+          {
+            "scope": "no_actuals",
+            "metric": "NoActualsVarianceIsBlank",
+            "expected": null,
+            "actual": null,
+            "diff": 0.0,
+            "status": "PASS"
+          },
+          {
+            "scope": "no_actuals",
+            "metric": "NoActualsStatus",
+            "expected": "No Actuals",
+            "actual": "No Actuals",
+            "diff": 0.0,
+            "status": "PASS"
+          },
+          {
+            "scope": "cross_grain",
+            "metric": "NoBudgetStatus",
+            "expected": "No Budget",
+            "actual": "No Budget",
+            "diff": 0.0,
+            "status": "PASS"
+          },
+          {
+            "scope": "future_period",
+            "metric": "FuturePeriodCheck",
+            "expected": "N/A",
+            "actual": null,
+            "diff": null,
+            "status": "SKIP"
+          }
+        ],
+        "future_period_check": {
+          "status": "SKIP",
+          "max_date_marker": 20261231,
+          "max_actuals_marker": 20261231,
+          "reason": "'DimDate'[DateKey] max (20261231) has no dates beyond MAX('FactSales'[DateKey]) (20261231); future-period check skipped (N/A)."
+        },
+        "performance": {
+          "benchmark_skipped": false,
+          "cold_budget_ms": 1500,
+          "warm_budget_ms": 500,
+          "cold_avg_ms": 7.5,
+          "warm_avg_ms": 4.33,
+          "cold_max_ms": 8.0,
+          "warm_max_ms": 5.0
+        }
+      },
+      "findings": [
+        {
+          "severity": "info",
+          "code": "G4_FUTURE_PERIOD_CHECK_SKIPPED",
+          "message": "'DimDate'[DateKey] max (20261231) has no dates beyond MAX('FactSales'[DateKey]) (20261231); future-period check skipped (N/A).",
+          "location": null
+        }
+      ],
+      "artifacts": [
+        "artifacts/runs/REQ-002/benchmark_results.csv"
+      ]
+    },
+    {
+      "gate_id": "G5",
+      "name": "Live RLS Impersonation",
+      "status": "PASS",
+      "duration_ms": 14587,
+      "summary": "Verified 7 RLS impersonation scenario(s) with zero leakage",
+      "metrics": {
+        "fact_tables": [
+          "FactSales",
+          "FactBudget"
+        ],
+        "scenarios_tested": 7,
+        "matrix": [
+          {
+            "role": "Region_NA",
+            "type": "static",
+            "principal": null,
+            "fact_counts": {
+              "FactSales": 8349,
+              "FactBudget": 216
+            },
+            "kpis": {
+              "TotalRevenue": 16181846.64
+            },
+            "scope_visible": "NA",
+            "status": "PASS"
+          },
+          {
+            "role": "Region_EMEA",
+            "type": "static",
+            "principal": null,
+            "fact_counts": {
+              "FactSales": 8269,
+              "FactBudget": 216
+            },
+            "kpis": {
+              "TotalRevenue": 16161392.35
+            },
+            "scope_visible": "EMEA",
+            "status": "PASS"
+          },
+          {
+            "role": "Region_APAC",
+            "type": "static",
+            "principal": null,
+            "fact_counts": {
+              "FactSales": 8382,
+              "FactBudget": 216
+            },
+            "kpis": {
+              "TotalRevenue": 16400911.83
+            },
+            "scope_visible": "APAC",
+            "status": "PASS"
+          },
+          {
+            "role": "Dynamic_SalesRep",
+            "type": "dynamic",
+            "principal": "<local_user>",
+            "impersonation_mode": "local_upn_fail_closed",
+            "fact_counts": {
+              "FactSales": 0,
+              "FactBudget": 0
+            },
+            "expected_fact_counts": {
+              "FactSales": 0,
+              "FactBudget": 0
+            },
+            "kpis": {},
+            "status": "PASS"
+          },
+          {
+            "role": "Dynamic_SalesRep",
+            "type": "dynamic",
+            "principal": "alice.emea@contoso.com",
+            "impersonation_mode": "custom_data_fallback",
+            "fact_counts": {
+              "FactSales": 2099,
+              "FactBudget": 0
+            },
+            "expected_fact_counts": {
+              "FactSales": 2099,
+              "FactBudget": 0
+            },
+            "kpis": {
+              "TotalRevenue": 4138709.12
+            },
+            "status": "PASS"
+          },
+          {
+            "role": "Dynamic_SalesRep",
+            "type": "dynamic",
+            "principal": "bob.na@contoso.com",
+            "impersonation_mode": "custom_data_fallback",
+            "fact_counts": {
+              "FactSales": 2051,
+              "FactBudget": 0
+            },
+            "expected_fact_counts": {
+              "FactSales": 2051,
+              "FactBudget": 0
+            },
+            "kpis": {
+              "TotalRevenue": 3942628.07
+            },
+            "status": "PASS"
+          },
+          {
+            "role": "Dynamic_SalesRep",
+            "type": "dynamic",
+            "principal": "unauthorized.user@contoso.com",
+            "impersonation_mode": "custom_data_fallback",
+            "fact_counts": {
+              "FactSales": 0,
+              "FactBudget": 0
+            },
+            "expected_fact_counts": {
+              "FactSales": 0,
+              "FactBudget": 0
+            },
+            "kpis": {
+              "TotalRevenue": 0.0
+            },
+            "status": "PASS"
+          }
+        ]
+      },
+      "findings": [],
+      "artifacts": []
+    },
+    {
+      "gate_id": "G6",
+      "name": "Report QA & Desktop Render",
+      "status": "PASS",
+      "duration_ms": 20378,
+      "summary": "pbir validate passed (4 screenshot(s))",
+      "metrics": {
+        "pbir_exit_code": 0,
+        "offline": false,
+        "page_count": 4,
+        "visuals_per_page": {
+          "Executive Overview": 11,
+          "Regional Margin Analysis": 11,
+          "Product Detail": 11,
+          "Customer & Discounts": 11
+        },
+        "screenshot_count": 4,
+        "screenshots": [
+          {
+            "path": "artifacts/runs/REQ-002/screenshots/Customer & Discounts.png",
+            "size_bytes": 110348,
+            "page_name": "Customer & Discounts"
+          },
+          {
+            "path": "artifacts/runs/REQ-002/screenshots/Executive Overview.png",
+            "size_bytes": 107089,
+            "page_name": "Executive Overview"
+          },
+          {
+            "path": "artifacts/runs/REQ-002/screenshots/Product Detail.png",
+            "size_bytes": 101091,
+            "page_name": "Product Detail"
+          },
+          {
+            "path": "artifacts/runs/REQ-002/screenshots/Regional Margin Analysis.png",
+            "size_bytes": 103970,
+            "page_name": "Regional Margin Analysis"
+          }
+        ]
+      },
+      "findings": [],
+      "artifacts": [
+        "artifacts/runs/REQ-002/screenshots/Customer & Discounts.png",
+        "artifacts/runs/REQ-002/screenshots/Executive Overview.png",
+        "artifacts/runs/REQ-002/screenshots/Product Detail.png",
+        "artifacts/runs/REQ-002/screenshots/Regional Margin Analysis.png"
+      ]
+    },
+    {
+      "gate_id": "G7",
+      "name": "Git Governance & Tree Binding",
+      "status": "PASS",
+      "duration_ms": 158,
+      "summary": "Branch 'evidence/req-003-run', tree=ee223f197b, staged=1 file(s)",
+      "metrics": {
+        "branch": "evidence/req-003-run",
+        "staged_tree_sha": "ee223f197ba3d6aadd5db6ef18201c3754e74a27",
+        "staged_file_count": 1,
+        "pbi_staged": false
+      },
+      "findings": [],
+      "artifacts": []
+    }
+  ]
+}

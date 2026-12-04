@@ -1,0 +1,2288 @@
+{
+  "schema_version": "1.0",
+  "req_id": "REQ-003",
+  "generated_at": "2026-12-04T16:23:40.619990+00:00",
+  "source_path": "data\\finance_ap\\raw",
+  "files": [
+    {
+      "file_name": "DimApprover.csv",
+      "path": "data\\finance_ap\\raw\\DimApprover.csv",
+      "delimiter": ",",
+      "row_count": 9,
+      "column_count": 6,
+      "exact_duplicate_row_count": 0,
+      "columns": [
+        {
+          "name": "ApproverKey",
+          "inferred_type": "integer",
+          "non_null_count": 9,
+          "null_count": 0,
+          "distinct_count": 9,
+          "sample_values": [
+            "-1",
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "detected_date_formats": [],
+          "stringified_numeric_count": 0,
+          "whitespace_defect_count": 0,
+          "casing_variant_count": 0,
+          "negative_value_count": 1
+        },
+        {
+          "name": "ApproverCode",
+          "inferred_type": "string",
+          "non_null_count": 9,
+          "null_count": 0,
+          "distinct_count": 9,
+          "sample_values": [
+            "UNK",
+            "APR-001",
+            "APR-002",
+            "APR-003",
+            "APR-004"
+          ],
+          "detected_date_formats": [],
+          "stringified_numeric_count": 0,
+          "whitespace_defect_count": 0,
+          "casing_variant_count": 0,
+          "negative_value_count": 0
+        },
+        {
+          "name": "ApproverName",
+          "inferred_type": "string",
+          "non_null_count": 9,
+          "null_count": 0,
+          "distinct_count": 9,
+          "sample_values": [
+            "Unassigned Approver",
+            "Claire Bennett",
+            "Diego Morales",
+            "Priya Nair",
+            "Hannah Brooks"
+          ],
+          "detected_date_formats": [],
+          "stringified_numeric_count": 0,
+          "whitespace_defect_count": 0,
+          "casing_variant_count": 0,
+          "negative_value_count": 0
+        },
+        {
+          "name": "RoleTitle",
+          "inferred_type": "string",
+          "non_null_count": 9,
+          "null_count": 0,
+          "distinct_count": 9,
+          "sample_values": [
+            "Unassigned",
+            "VP  Finance NA",
+            "Regional Controller EMEA",
+            "APAC Finance Director",
+            "Procurement Lead"
+          ],
+          "detected_date_formats": [],
+          "stringified_numeric_count": 0,
+          "whitespace_defect_count": 2,
+          "casing_variant_count": 0,
+          "negative_value_count": 0
+        },
+        {
+          "name": "BusinessUnit",
+          "inferred_type": "string",
+          "non_null_count": 8,
+          "null_count": 1,
+          "distinct_count": 4,
+          "sample_values": [
+            "North America",
+            "Europe",
+            "APAC",
+            "Shared Services"
+          ],
+          "detected_date_formats": [],
+          "stringified_numeric_count": 0,
+          "whitespace_defect_count": 0,
+          "casing_variant_count": 0,
+          "negative_value_count": 0
+        },
+        {
+          "name": "UserPrincipalName",
+          "inferred_type": "string",
+          "non_null_count": 8,
+          "null_count": 1,
+          "distinct_count": 8,
+          "sample_values": [
+            "claire.na@finco.example",
+            "diego.eu@finco.example",
+            "priya.apac@finco.example",
+            "hannah.ss@finco.example",
+            "marcus.na@finco.example"
+          ],
+          "detected_date_formats": [],
+          "stringified_numeric_count": 0,
+          "whitespace_defect_count": 0,
+          "casing_variant_count": 0,
+          "negative_value_count": 0
+        }
+      ],
+      "defects": [
+        {
+          "category": "whitespace_casing",
+          "file": "DimApprover.csv",
+          "column": "RoleTitle",
+          "count": 2,
+          "severity": "warn",
+          "summary": "Column 'RoleTitle' has 2 whitespace defect(s) and 0 casing variant(s).",
+          "samples": [
+            "VP  Finance NA",
+            "AP  Manager NA"
+          ]
+        }
+      ]
+    },
+    {
+      "file_name": "DimCostCenter.csv",
+      "path": "data\\finance_ap\\raw\\DimCostCenter.csv",
+      "delimiter": ",",
+      "row_count": 17,
+      "column_count": 6,
+      "exact_duplicate_row_count": 0,
+      "columns": [
+        {
+          "name": "CostCenterKey",
+          "inferred_type": "decimal",
+          "non_null_count": 17,
+          "null_count": 0,
+          "distinct_count": 17,
+          "sample_values": [
+            "-1",
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "detected_date_formats": [],
+          "stringified_numeric_count": 0,
+          "whitespace_defect_count": 0,
+          "casing_variant_count": 0,
+          "negative_value_count": 1
+        },
+        {
+          "name": "CostCenterCode",
+          "inferred_type": "string",
+          "non_null_count": 17,
+          "null_count": 0,
+          "distinct_count": 17,
+          "sample_values": [
+            "UNK",
+            "CC-101",
+            "CC-102",
+            "CC-103",
+            "CC-104"
+          ],
+          "detected_date_formats": [],
+          "stringified_numeric_count": 0,
+          "whitespace_defect_count": 0,
+          "casing_variant_count": 0,
+          "negative_value_count": 0
+        },
+        {
+          "name": "CostCenterName",
+          "inferred_type": "string",
+          "non_null_count": 17,
+          "null_count": 0,
+          "distinct_count": 17,
+          "sample_values": [
+            "Unknown Cost Center",
+            "NA CLOUD PLATFORM",
+            "NA Commercial Growth",
+            "NA Controllership",
+            "NA Workplace Ops"
+          ],
+          "detected_date_formats": [],
+          "stringified_numeric_count": 0,
+          "whitespace_defect_count": 0,
+          "casing_variant_count": 0,
+          "negative_value_count": 0
+        },
+        {
+          "name": "BusinessUnit",
+          "inferred_type": "string",
+          "non_null_count": 16,
+          "null_count": 1,
+          "distinct_count": 4,
+          "sample_values": [
+            "North America",
+            "Europe",
+            "APAC",
+            "Shared Services"
+          ],
+          "detected_date_formats": [],
+          "stringified_numeric_count": 0,
+          "whitespace_defect_count": 0,
+          "casing_variant_count": 0,
+          "negative_value_count": 0
+        },
+        {
+          "name": "Department",
+          "inferred_type": "string",
+          "non_null_count": 16,
+          "null_count": 1,
+          "distinct_count": 4,
+          "sample_values": [
+            "Engineering",
+            "Commercial",
+            "Finance & Legal",
+            "Operations"
+          ],
+          "detected_date_formats": [],
+          "stringified_numeric_count": 0,
+          "whitespace_defect_count": 0,
+          "casing_variant_count": 0,
+          "negative_value_count": 0
+        },
+        {
+          "name": "EntityCode",
+          "inferred_type": "string",
+          "non_null_count": 17,
+          "null_count": 0,
+          "distinct_count": 10,
+          "sample_values": [
+            "UNK",
+            "US01",
+            "US02",
+            "CA01",
+            "UK01"
+          ],
+          "detected_date_formats": [],
+          "stringified_numeric_count": 0,
+          "whitespace_defect_count": 0,
+          "casing_variant_count": 0,
+          "negative_value_count": 0
+        }
+      ],
+      "defects": [
+        {
+          "category": "negative_credit_note",
+          "file": "DimCostCenter.csv",
+          "column": "CostCenterKey",
+          "count": 1,
+          "severity": "info",
+          "summary": "Column 'CostCenterKey' contains 1 negative/credit-note value(s).",
+          "samples": [
+            "-1"
+          ]
+        }
+      ]
+    },
+    {
+      "file_name": "DimDate.csv",
+      "path": "data\\finance_ap\\raw\\DimDate.csv",
+      "delimiter": ",",
+      "row_count": 1096,
+      "column_count": 12,
+      "exact_duplicate_row_count": 0,
+      "columns": [
+        {
+          "name": "DateKey",
+          "inferred_type": "integer",
+          "non_null_count": 1096,
+          "null_count": 0,
+          "distinct_count": 1096,
+          "sample_values": [
+            "20240101",
+            "20240102",
+            "20240103",
+            "20240104",
+            "20240105"
+          ],
+          "detected_date_formats": [],
+          "stringified_numeric_count": 0,
+          "whitespace_defect_count": 0,
+          "casing_variant_count": 0,
+          "negative_value_count": 0
+        },
+        {
+          "name": "Date",
+          "inferred_type": "date",
+          "non_null_count": 1096,
+          "null_count": 0,
+          "distinct_count": 1096,
+          "sample_values": [
+            "2024-01-01",
+            "2024-01-02",
+            "2024-01-03",
+            "2024-01-04",
+            "2024-01-05"
+          ],
+          "detected_date_formats": [
+            "ISO_YYYY_MM_DD"
+          ],
+          "stringified_numeric_count": 0,
+          "whitespace_defect_count": 0,
+          "casing_variant_count": 0,
+          "negative_value_count": 0
+        },
+        {
+          "name": "Year",
+          "inferred_type": "integer",
+          "non_null_count": 1096,
+          "null_count": 0,
+          "distinct_count": 3,
+          "sample_values": [
+            "2024",
+            "2025",
+            "2026"
+          ],
+          "detected_date_formats": [],
+          "stringified_numeric_count": 0,
+          "whitespace_defect_count": 0,
+          "casing_variant_count": 0,
+          "negative_value_count": 0
+        },
+        {
+          "name": "Quarter",
+          "inferred_type": "string",
+          "non_null_count": 1096,
+          "null_count": 0,
+          "distinct_count": 4,
+          "sample_values": [
+            "Q1",
+            "Q2",
+            "Q3",
+            "Q4"
+          ],
+          "detected_date_formats": [],
+          "stringified_numeric_count": 0,
+          "whitespace_defect_count": 0,
+          "casing_variant_count": 0,
+          "negative_value_count": 0
+        },
+        {
+          "name": "QuarterNumber",
+          "inferred_type": "integer",
+          "non_null_count": 1096,
+          "null_count": 0,
+          "distinct_count": 4,
+          "sample_values": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "detected_date_formats": [],
+          "stringified_numeric_count": 0,
+          "whitespace_defect_count": 0,
+          "casing_variant_count": 0,
+          "negative_value_count": 0
+        },
+        {
+          "name": "MonthNumber",
+          "inferred_type": "integer",
+          "non_null_count": 1096,
+          "null_count": 0,
+          "distinct_count": 12,
+          "sample_values": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5"
+          ],
+          "detected_date_formats": [],
+          "stringified_numeric_count": 0,
+          "whitespace_defect_count": 0,
+          "casing_variant_count": 0,
+          "negative_value_count": 0
+        },
+        {
+          "name": "MonthName",
+          "inferred_type": "string",
+          "non_null_count": 1096,
+          "null_count": 0,
+          "distinct_count": 12,
+          "sample_values": [
+            "January",
+            "February",
+            "March",
+            "April",
+            "May"
+          ],
+          "detected_date_formats": [],
+          "stringified_numeric_count": 0,
+          "whitespace_defect_count": 0,
+          "casing_variant_count": 0,
+          "negative_value_count": 0
+        },
+        {
+          "name": "YearMonth",
+          "inferred_type": "string",
+          "non_null_count": 1096,
+          "null_count": 0,
+          "distinct_count": 36,
+          "sample_values": [
+            "2024-01",
+            "2024-02",
+            "2024-03",
+            "2024-04",
+            "2024-05"
+          ],
+          "detected_date_formats": [],
+          "stringified_numeric_count": 0,
+          "whitespace_defect_count": 0,
+          "casing_variant_count": 0,
+          "negative_value_count": 0
+        },
+        {
+          "name": "YearMonthSort",
+          "inferred_type": "integer",
+          "non_null_count": 1096,
+          "null_count": 0,
+          "distinct_count": 36,
+          "sample_values": [
+            "202401",
+            "202402",
+            "202403",
+            "202404",
+            "202405"
+          ],
+          "detected_date_formats": [],
+          "stringified_numeric_count": 0,
+          "whitespace_defect_count": 0,
+          "casing_variant_count": 0,
+          "negative_value_count": 0
+        },
+        {
+          "name": "DayOfWeek",
+          "inferred_type": "string",
+          "non_null_count": 1096,
+          "null_count": 0,
+          "distinct_count": 7,
+          "sample_values": [
+            "Monday",
+            "Tuesday",
+            "Wednesday",
+            "Thursday",
+            "Friday"
+          ],
+          "detected_date_formats": [],
+          "stringified_numeric_count": 0,
+          "whitespace_defect_count": 0,
+          "casing_variant_count": 0,
+          "negative_value_count": 0
+        },
+        {
+          "name": "IsWeekend",
+          "inferred_type": "integer",
+          "non_null_count": 1096,
+          "null_count": 0,
+          "distinct_count": 2,
+          "sample_values": [
+            "0",
+            "1"
+          ],
+          "detected_date_formats": [],
+          "stringified_numeric_count": 0,
+          "whitespace_defect_count": 0,
+          "casing_variant_count": 0,
+          "negative_value_count": 0
+        },
+        {
+          "name": "MonthStart",
+          "inferred_type": "date",
+          "non_null_count": 1096,
+          "null_count": 0,
+          "distinct_count": 36,
+          "sample_values": [
+            "2024-01-01",
+            "2024-02-01",
+            "2024-03-01",
+            "2024-04-01",
+            "2024-05-01"
+          ],
+          "detected_date_formats": [
+            "ISO_YYYY_MM_DD"
+          ],
+          "stringified_numeric_count": 0,
+          "whitespace_defect_count": 0,
+          "casing_variant_count": 0,
+          "negative_value_count": 0
+        }
+      ],
+      "defects": []
+    },
+    {
+      "file_name": "DimGLAccount.csv",
+      "path": "data\\finance_ap\\raw\\DimGLAccount.csv",
+      "delimiter": ",",
+      "row_count": 13,
+      "column_count": 5,
+      "exact_duplicate_row_count": 0,
+      "columns": [
+        {
+          "name": "GLAccountKey",
+          "inferred_type": "integer",
+          "non_null_count": 13,
+          "null_count": 0,
+          "distinct_count": 13,
+          "sample_values": [
+            "-1",
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "detected_date_formats": [],
+          "stringified_numeric_count": 0,
+          "whitespace_defect_count": 0,
+          "casing_variant_count": 0,
+          "negative_value_count": 1
+        },
+        {
+          "name": "GLAccountCode",
+          "inferred_type": "integer",
+          "non_null_count": 13,
+          "null_count": 0,
+          "distinct_count": 13,
+          "sample_values": [
+            "999999",
+            "510100",
+            "510200",
+            "510300",
+            "520100"
+          ],
+          "detected_date_formats": [],
+          "stringified_numeric_count": 0,
+          "whitespace_defect_count": 0,
+          "casing_variant_count": 0,
+          "negative_value_count": 0
+        },
+        {
+          "name": "GLAccountName",
+          "inferred_type": "string",
+          "non_null_count": 13,
+          "null_count": 0,
+          "distinct_count": 13,
+          "sample_values": [
+            "Unknown GL Account",
+            "cloud hosting & compute",
+            "Enterprise SaaS Subscriptions",
+            "IT Hardware & Networking",
+            "EXTERNAL LEGAL COUNSEL"
+          ],
+          "detected_date_formats": [],
+          "stringified_numeric_count": 0,
+          "whitespace_defect_count": 2,
+          "casing_variant_count": 0,
+          "negative_value_count": 0
+        },
+        {
+          "name": "ExpenseGroup",
+          "inferred_type": "string",
+          "non_null_count": 12,
+          "null_count": 1,
+          "distinct_count": 4,
+          "sample_values": [
+            "Cloud & IT",
+            "Professional Services",
+            "Facilities & Ops",
+            "Marketing & Travel"
+          ],
+          "detected_date_formats": [],
+          "stringified_numeric_count": 0,
+          "whitespace_defect_count": 0,
+          "casing_variant_count": 0,
+          "negative_value_count": 0
+        },
+        {
+          "name": "AccountType",
+          "inferred_type": "string",
+          "non_null_count": 13,
+          "null_count": 0,
+          "distinct_count": 1,
+          "sample_values": [
+            "Expense"
+          ],
+          "detected_date_formats": [],
+          "stringified_numeric_count": 0,
+          "whitespace_defect_count": 0,
+          "casing_variant_count": 0,
+          "negative_value_count": 0
+        }
+      ],
+      "defects": [
+        {
+          "category": "whitespace_casing",
+          "file": "DimGLAccount.csv",
+          "column": "GLAccountName",
+          "count": 2,
+          "severity": "warn",
+          "summary": "Column 'GLAccountName' has 2 whitespace defect(s) and 0 casing variant(s).",
+          "samples": [
+            "Office  Leases & Utilities",
+            "  Demand Generation Media "
+          ]
+        }
+      ]
+    },
+    {
+      "file_name": "DimVendor.csv",
+      "path": "data\\finance_ap\\raw\\DimVendor.csv",
+      "delimiter": ",",
+      "row_count": 41,
+      "column_count": 7,
+      "exact_duplicate_row_count": 0,
+      "columns": [
+        {
+          "name": "VendorKey",
+          "inferred_type": "integer",
+          "non_null_count": 41,
+          "null_count": 0,
+          "distinct_count": 41,
+          "sample_values": [
+            "-1",
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "detected_date_formats": [],
+          "stringified_numeric_count": 0,
+          "whitespace_defect_count": 0,
+          "casing_variant_count": 0,
+          "negative_value_count": 1
+        },
+        {
+          "name": "VendorCode",
+          "inferred_type": "string",
+          "non_null_count": 41,
+          "null_count": 0,
+          "distinct_count": 41,
+          "sample_values": [
+            "UNK",
+            "VND-0001",
+            "VND-0002",
+            "VND-0003",
+            "VND-0004"
+          ],
+          "detected_date_formats": [],
+          "stringified_numeric_count": 0,
+          "whitespace_defect_count": 0,
+          "casing_variant_count": 0,
+          "negative_value_count": 0
+        },
+        {
+          "name": "VendorName",
+          "inferred_type": "string",
+          "non_null_count": 41,
+          "null_count": 0,
+          "distinct_count": 41,
+          "sample_values": [
+            "Unknown Vendor",
+            "Apex  Cloud Infrastructure",
+            "Nordic Fiber Networks",
+            "Vertex Compute Systems",
+            "Pacific Data Centers"
+          ],
+          "detected_date_formats": [],
+          "stringified_numeric_count": 0,
+          "whitespace_defect_count": 10,
+          "casing_variant_count": 0,
+          "negative_value_count": 0
+        },
+        {
+          "name": "VendorCategory",
+          "inferred_type": "string",
+          "non_null_count": 41,
+          "null_count": 0,
+          "distinct_count": 7,
+          "sample_values": [
+            "Unassigned",
+            "Cloud Infrastructure",
+            "Enterprise Software",
+            "Advisory & Legal",
+            "Logistics & Facilities"
+          ],
+          "detected_date_formats": [],
+          "stringified_numeric_count": 0,
+          "whitespace_defect_count": 0,
+          "casing_variant_count": 0,
+          "negative_value_count": 0
+        },
+        {
+          "name": "PaymentTerms",
+          "inferred_type": "string",
+          "non_null_count": 41,
+          "null_count": 0,
+          "distinct_count": 5,
+          "sample_values": [
+            "Net 30",
+            "Net 45",
+            "Net 60",
+            "2/10 Net 30",
+            "Net 15"
+          ],
+          "detected_date_formats": [],
+          "stringified_numeric_count": 0,
+          "whitespace_defect_count": 0,
+          "casing_variant_count": 0,
+          "negative_value_count": 0
+        },
+        {
+          "name": "Country",
+          "inferred_type": "string",
+          "non_null_count": 40,
+          "null_count": 1,
+          "distinct_count": 13,
+          "sample_values": [
+            "USA",
+            "Sweden",
+            "Singapore",
+            "Germany",
+            "UK"
+          ],
+          "detected_date_formats": [],
+          "stringified_numeric_count": 0,
+          "whitespace_defect_count": 0,
+          "casing_variant_count": 0,
+          "negative_value_count": 0
+        },
+        {
+          "name": "VendorTier",
+          "inferred_type": "string",
+          "non_null_count": 41,
+          "null_count": 0,
+          "distinct_count": 4,
+          "sample_values": [
+            "Unassigned",
+            "Strategic",
+            "Preferred",
+            "Standard"
+          ],
+          "detected_date_formats": [],
+          "stringified_numeric_count": 0,
+          "whitespace_defect_count": 0,
+          "casing_variant_count": 0,
+          "negative_value_count": 0
+        }
+      ],
+      "defects": [
+        {
+          "category": "whitespace_casing",
+          "file": "DimVendor.csv",
+          "column": "VendorName",
+          "count": 10,
+          "severity": "warn",
+          "summary": "Column 'VendorName' has 10 whitespace defect(s) and 0 casing variant(s).",
+          "samples": [
+            "Apex  Cloud Infrastructure",
+            "Helios  Cloud Security",
+            "Aurelia  ERP Extensions"
+          ]
+        }
+      ]
+    },
+    {
+      "file_name": "FactAPBudget.csv",
+      "path": "data\\finance_ap\\raw\\FactAPBudget.csv",
+      "delimiter": ",",
+      "row_count": 6912,
+      "column_count": 4,
+      "exact_duplicate_row_count": 0,
+      "columns": [
+        {
+          "name": "PostingDate",
+          "inferred_type": "date",
+          "non_null_count": 6912,
+          "null_count": 0,
+          "distinct_count": 180,
+          "sample_values": [
+            "2024-01-01",
+            "01/01/2024",
+            "2024/01/01",
+            "01-Jan-2024",
+            "Jan 1, 2024"
+          ],
+          "detected_date_formats": [
+            "AMBIGUOUS_SLASH_DATE",
+            "ISO_YYYY_MM_DD",
+            "SLASH_YYYY_MM_DD",
+            "TEXT_MON_DATE"
+          ],
+          "stringified_numeric_count": 0,
+          "whitespace_defect_count": 0,
+          "casing_variant_count": 0,
+          "negative_value_count": 0
+        },
+        {
+          "name": "CostCenterKey",
+          "inferred_type": "decimal",
+          "non_null_count": 6912,
+          "null_count": 0,
+          "distinct_count": 16,
+          "sample_values": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5"
+          ],
+          "detected_date_formats": [],
+          "stringified_numeric_count": 0,
+          "whitespace_defect_count": 0,
+          "casing_variant_count": 0,
+          "negative_value_count": 0
+        },
+        {
+          "name": "GLAccountKey",
+          "inferred_type": "integer",
+          "non_null_count": 6912,
+          "null_count": 0,
+          "distinct_count": 12,
+          "sample_values": [
+            "1",
+            "2",
+            "3",
+            "4",
+            "5"
+          ],
+          "detected_date_formats": [],
+          "stringified_numeric_count": 0,
+          "whitespace_defect_count": 0,
+          "casing_variant_count": 0,
+          "negative_value_count": 0
+        },
+        {
+          "name": "BudgetAmount",
+          "inferred_type": "decimal",
+          "non_null_count": 6912,
+          "null_count": 0,
+          "distinct_count": 6553,
+          "sample_values": [
+            "$6,501.00",
+            "10309.00",
+            "11231.00",
+            "4665.00",
+            "9628.00"
+          ],
+          "detected_date_formats": [],
+          "stringified_numeric_count": 1728,
+          "whitespace_defect_count": 0,
+          "casing_variant_count": 0,
+          "negative_value_count": 0
+        }
+      ],
+      "defects": [
+        {
+          "category": "mixed_date_formats",
+          "file": "FactAPBudget.csv",
+          "column": "PostingDate",
+          "count": 6912,
+          "severity": "warn",
+          "summary": "Column 'PostingDate' contains mixed/unparsed date formats: ['AMBIGUOUS_SLASH_DATE', 'ISO_YYYY_MM_DD', 'SLASH_YYYY_MM_DD', 'TEXT_MON_DATE']",
+          "samples": [
+            "2024-01-01",
+            "01/01/2024",
+            "2024/01/01"
+          ]
+        },
+        {
+          "category": "stringified_numeric",
+          "file": "FactAPBudget.csv",
+          "column": "BudgetAmount",
+          "count": 1728,
+          "severity": "warn",
+          "summary": "Column 'BudgetAmount' contains 1728 stringified numeric/currency value(s).",
+          "samples": [
+            "$6,501.00",
+            "+$5,735.00",
+            "USD 8,175.00"
+          ]
+        }
+      ]
+    },
+    {
+      "file_name": "FactAPInvoices.csv",
+      "path": "data\\finance_ap\\raw\\FactAPInvoices.csv",
+      "delimiter": ",",
+      "row_count": 3580,
+      "column_count": 20,
+      "exact_duplicate_row_count": 45,
+      "columns": [
+        {
+          "name": "InvoiceID",
+          "inferred_type": "string",
+          "non_null_count": 3580,
+          "null_count": 0,
+          "distinct_count": 1500,
+          "sample_values": [
+            "INV-2026-00001",
+            "INV-2026-00002",
+            "INV-2025-00003",
+            "INV-2025-00004",
+            "INV-2024-00005"
+          ],
+          "detected_date_formats": [],
+          "stringified_numeric_count": 0,
+          "whitespace_defect_count": 0,
+          "casing_variant_count": 0,
+          "negative_value_count": 0
+        },
+        {
+          "name": "LineNumber",
+          "inferred_type": "integer",
+          "non_null_count": 3580,
+          "null_count": 0,
+          "distinct_count": 4,
+          "sample_values": [
+            "1",
+            "2",
+            "3",
+            "4"
+          ],
+          "detected_date_formats": [],
+          "stringified_numeric_count": 0,
+          "whitespace_defect_count": 0,
+          "casing_variant_count": 0,
+          "negative_value_count": 0
+        },
+        {
+          "name": "PostingDate",
+          "inferred_type": "date",
+          "non_null_count": 3580,
+          "null_count": 0,
+          "distinct_count": 2401,
+          "sample_values": [
+            "11/26/2026",
+            "01/11/2026",
+            "2026/01/11",
+            "12/29/2025",
+            "Dec 29, 2025"
+          ],
+          "detected_date_formats": [
+            "AMBIGUOUS_SLASH_DATE",
+            "ISO_YYYY_MM_DD",
+            "SLASH_YYYY_MM_DD",
+            "TEXT_MON_DATE",
+            "US_MM_DD_YYYY_SLASH"
+          ],
+          "stringified_numeric_count": 0,
+          "whitespace_defect_count": 0,
+          "casing_variant_count": 0,
+          "negative_value_count": 0
+        },
+        {
+          "name": "DueDate",
+          "inferred_type": "date",
+          "non_null_count": 3580,
+          "null_count": 0,
+          "distinct_count": 2356,
+          "sample_values": [
+            "12/26/2026",
+            "2026/01/26",
+            "01/26/2026",
+            "Jan 13, 2026",
+            "2026-01-13"
+          ],
+          "detected_date_formats": [
+            "AMBIGUOUS_SLASH_DATE",
+            "ISO_YYYY_MM_DD",
+            "SLASH_YYYY_MM_DD",
+            "TEXT_MON_DATE",
+            "US_MM_DD_YYYY_SLASH"
+          ],
+          "stringified_numeric_count": 0,
+          "whitespace_defect_count": 0,
+          "casing_variant_count": 0,
+          "negative_value_count": 0
+        },
+        {
+          "name": "VendorKey",
+          "inferred_type": "integer",
+          "non_null_count": 3492,
+          "null_count": 88,
+          "distinct_count": 40,
+          "sample_values": [
+            "6",
+            "37",
+            "10",
+            "5",
+            "18"
+          ],
+          "detected_date_formats": [],
+          "stringified_numeric_count": 0,
+          "whitespace_defect_count": 0,
+          "casing_variant_count": 0,
+          "negative_value_count": 0
+        },
+        {
+          "name": "CostCenterKey",
+          "inferred_type": "decimal",
+          "non_null_count": 3580,
+          "null_count": 0,
+          "distinct_count": 17,
+          "sample_values": [
+            "16",
+            "1",
+            "14",
+            "6",
+            "10"
+          ],
+          "detected_date_formats": [],
+          "stringified_numeric_count": 0,
+          "whitespace_defect_count": 0,
+          "casing_variant_count": 0,
+          "negative_value_count": 0
+        },
+        {
+          "name": "GLAccountKey",
+          "inferred_type": "integer",
+          "non_null_count": 3493,
+          "null_count": 87,
+          "distinct_count": 12,
+          "sample_values": [
+            "2",
+            "12",
+            "10",
+            "11",
+            "1"
+          ],
+          "detected_date_formats": [],
+          "stringified_numeric_count": 0,
+          "whitespace_defect_count": 0,
+          "casing_variant_count": 0,
+          "negative_value_count": 0
+        },
+        {
+          "name": "ApproverKey",
+          "inferred_type": "integer",
+          "non_null_count": 3580,
+          "null_count": 0,
+          "distinct_count": 9,
+          "sample_values": [
+            "8",
+            "4",
+            "1",
+            "6",
+            "3"
+          ],
+          "detected_date_formats": [],
+          "stringified_numeric_count": 0,
+          "whitespace_defect_count": 0,
+          "casing_variant_count": 0,
+          "negative_value_count": 0
+        },
+        {
+          "name": "DocumentType",
+          "inferred_type": "string",
+          "non_null_count": 3580,
+          "null_count": 0,
+          "distinct_count": 6,
+          "sample_values": [
+            "Invoice",
+            "invoice",
+            "INVOICE",
+            "Credit Memo",
+            "credit memo"
+          ],
+          "detected_date_formats": [],
+          "stringified_numeric_count": 0,
+          "whitespace_defect_count": 162,
+          "casing_variant_count": 4,
+          "negative_value_count": 0
+        },
+        {
+          "name": "PaymentStatus",
+          "inferred_type": "string",
+          "non_null_count": 3580,
+          "null_count": 0,
+          "distinct_count": 11,
+          "sample_values": [
+            "Overdue",
+            "Paid",
+            "PAID",
+            "paid",
+            "On  Hold"
+          ],
+          "detected_date_formats": [],
+          "stringified_numeric_count": 0,
+          "whitespace_defect_count": 195,
+          "casing_variant_count": 6,
+          "negative_value_count": 0
+        },
+        {
+          "name": "MatchStatus",
+          "inferred_type": "string",
+          "non_null_count": 3580,
+          "null_count": 0,
+          "distinct_count": 11,
+          "sample_values": [
+            "3-WAY MATCHED",
+            "2-Way Matched",
+            "3-Way Matched",
+            "2-way matched",
+            "Exception"
+          ],
+          "detected_date_formats": [],
+          "stringified_numeric_count": 0,
+          "whitespace_defect_count": 137,
+          "casing_variant_count": 6,
+          "negative_value_count": 0
+        },
+        {
+          "name": "Quantity",
+          "inferred_type": "decimal",
+          "non_null_count": 3580,
+          "null_count": 0,
+          "distinct_count": 20,
+          "sample_values": [
+            "6",
+            "7",
+            "16",
+            "8",
+            "2"
+          ],
+          "detected_date_formats": [],
+          "stringified_numeric_count": 0,
+          "whitespace_defect_count": 0,
+          "casing_variant_count": 0,
+          "negative_value_count": 0
+        },
+        {
+          "name": "UnitPrice",
+          "inferred_type": "decimal",
+          "non_null_count": 3580,
+          "null_count": 0,
+          "distinct_count": 1520,
+          "sample_values": [
+            "241.50",
+            "331.50",
+            "1477.50",
+            "1383.50",
+            "1151.50"
+          ],
+          "detected_date_formats": [],
+          "stringified_numeric_count": 0,
+          "whitespace_defect_count": 0,
+          "casing_variant_count": 0,
+          "negative_value_count": 0
+        },
+        {
+          "name": "LineAmount",
+          "inferred_type": "decimal",
+          "non_null_count": 3580,
+          "null_count": 0,
+          "distinct_count": 3445,
+          "sample_values": [
+            "$1,449.00",
+            "USD 2,320.50",
+            "23640.00",
+            "11068.00",
+            "$2,303.00"
+          ],
+          "detected_date_formats": [],
+          "stringified_numeric_count": 1777,
+          "whitespace_defect_count": 0,
+          "casing_variant_count": 0,
+          "negative_value_count": 254
+        },
+        {
+          "name": "TaxAmount",
+          "inferred_type": "decimal",
+          "non_null_count": 3580,
+          "null_count": 0,
+          "distinct_count": 3481,
+          "sample_values": [
+            "USD 72.45",
+            "+$116.03",
+            "1891.20",
+            "$553.40",
+            "USD 184.24"
+          ],
+          "detected_date_formats": [],
+          "stringified_numeric_count": 1777,
+          "whitespace_defect_count": 0,
+          "casing_variant_count": 0,
+          "negative_value_count": 254
+        },
+        {
+          "name": "NetAmount",
+          "inferred_type": "decimal",
+          "non_null_count": 3580,
+          "null_count": 0,
+          "distinct_count": 3487,
+          "sample_values": [
+            "+$1,521.45",
+            "2436.53",
+            "25531.20",
+            "USD 11,621.40",
+            "+$2,487.24"
+          ],
+          "detected_date_formats": [],
+          "stringified_numeric_count": 1777,
+          "whitespace_defect_count": 0,
+          "casing_variant_count": 0,
+          "negative_value_count": 254
+        },
+        {
+          "name": "InvoiceHeaderTotal",
+          "inferred_type": "decimal",
+          "non_null_count": 3580,
+          "null_count": 0,
+          "distinct_count": 3041,
+          "sample_values": [
+            "1521.45",
+            "$27,967.73",
+            "27967.73",
+            "+$14,108.64",
+            "14108.64"
+          ],
+          "detected_date_formats": [],
+          "stringified_numeric_count": 1769,
+          "whitespace_defect_count": 0,
+          "casing_variant_count": 0,
+          "negative_value_count": 254
+        },
+        {
+          "name": "EarlyPayDiscountRate",
+          "inferred_type": "decimal",
+          "non_null_count": 3580,
+          "null_count": 0,
+          "distinct_count": 10,
+          "sample_values": [
+            "1.00%",
+            "0.0150",
+            "1.50%",
+            "0.0200",
+            "2.00%"
+          ],
+          "detected_date_formats": [],
+          "stringified_numeric_count": 1179,
+          "whitespace_defect_count": 0,
+          "casing_variant_count": 0,
+          "negative_value_count": 0
+        },
+        {
+          "name": "DaysToPay",
+          "inferred_type": "integer",
+          "non_null_count": 3580,
+          "null_count": 0,
+          "distinct_count": 74,
+          "sample_values": [
+            "0",
+            "25",
+            "18",
+            "48",
+            "24"
+          ],
+          "detected_date_formats": [],
+          "stringified_numeric_count": 0,
+          "whitespace_defect_count": 0,
+          "casing_variant_count": 0,
+          "negative_value_count": 0
+        },
+        {
+          "name": "IsPaidOnTime",
+          "inferred_type": "integer",
+          "non_null_count": 3580,
+          "null_count": 0,
+          "distinct_count": 2,
+          "sample_values": [
+            "0",
+            "1"
+          ],
+          "detected_date_formats": [],
+          "stringified_numeric_count": 0,
+          "whitespace_defect_count": 0,
+          "casing_variant_count": 0,
+          "negative_value_count": 0
+        }
+      ],
+      "defects": [
+        {
+          "category": "duplicate_rows",
+          "file": "FactAPInvoices.csv",
+          "column": null,
+          "count": 45,
+          "severity": "warn",
+          "summary": "45 exact duplicate row(s) detected.",
+          "samples": [
+            "InvoiceID=INV-2025-00004, LineNumber=1, PostingDate=2025-12-25, DueDate=01/24/2026, VendorKey=10, CostCenterKey=14, GLAccountKey=1, ApproverKey=4, DocumentType=Invoice, PaymentStatus=Paid, MatchStatus=3-Way Matched, Quantity=19, UnitPrice=495.50, LineAmount=9414.50, TaxAmount=470.73, NetAmount=9885.23, InvoiceHeaderTotal=26594.41, EarlyPayDiscountRate=0.0200, DaysToPay=48, IsPaidOnTime=0",
+            "InvoiceID=INV-2026-00035, LineNumber=2, PostingDate=2026-06-20, DueDate=07/20/2026, VendorKey=13, CostCenterKey=15, GLAccountKey=4, ApproverKey=4, DocumentType=Invoice, PaymentStatus=Paid, MatchStatus=3-Way Matched, Quantity=13, UnitPrice=730.50, LineAmount=9496.50, TaxAmount=759.72, NetAmount=10256.22, InvoiceHeaderTotal=17200.93, EarlyPayDiscountRate=0.0100, DaysToPay=41, IsPaidOnTime=0",
+            "InvoiceID=INV-2024-00067, LineNumber=1, PostingDate=2024-06-29, DueDate=07/29/2024, VendorKey=13, CostCenterKey=9, GLAccountKey=5, ApproverKey=7, DocumentType=Invoice, PaymentStatus=Paid, MatchStatus=3-Way Matched, Quantity=3, UnitPrice=1167.50, LineAmount=3502.50, TaxAmount=175.13, NetAmount=3677.63, InvoiceHeaderTotal=3677.63, EarlyPayDiscountRate=0.0100, DaysToPay=28, IsPaidOnTime=1"
+          ]
+        },
+        {
+          "category": "duplicate_keys",
+          "file": "FactAPInvoices.csv",
+          "column": "InvoiceID+LineNumber",
+          "count": 80,
+          "severity": "warn",
+          "summary": "80 duplicate business key(s) on (InvoiceID, LineNumber).",
+          "samples": [
+            "INV-2025-00004|1",
+            "INV-2026-00035|2",
+            "INV-2024-00067|1"
+          ]
+        },
+        {
+          "category": "mixed_date_formats",
+          "file": "FactAPInvoices.csv",
+          "column": "PostingDate",
+          "count": 3580,
+          "severity": "warn",
+          "summary": "Column 'PostingDate' contains mixed/unparsed date formats: ['AMBIGUOUS_SLASH_DATE', 'ISO_YYYY_MM_DD', 'SLASH_YYYY_MM_DD', 'TEXT_MON_DATE', 'US_MM_DD_YYYY_SLASH']",
+          "samples": [
+            "11/26/2026",
+            "01/11/2026",
+            "2026/01/11"
+          ]
+        },
+        {
+          "category": "mixed_date_formats",
+          "file": "FactAPInvoices.csv",
+          "column": "DueDate",
+          "count": 3580,
+          "severity": "warn",
+          "summary": "Column 'DueDate' contains mixed/unparsed date formats: ['AMBIGUOUS_SLASH_DATE', 'ISO_YYYY_MM_DD', 'SLASH_YYYY_MM_DD', 'TEXT_MON_DATE', 'US_MM_DD_YYYY_SLASH']",
+          "samples": [
+            "12/26/2026",
+            "2026/01/26",
+            "01/26/2026"
+          ]
+        },
+        {
+          "category": "null_or_orphan_fk",
+          "file": "FactAPInvoices.csv",
+          "column": "VendorKey",
+          "count": 88,
+          "severity": "warn",
+          "summary": "Key/FK column 'VendorKey' has 88 null/blank value(s).",
+          "samples": [
+            "<NULL>"
+          ]
+        },
+        {
+          "category": "null_or_orphan_fk",
+          "file": "FactAPInvoices.csv",
+          "column": "GLAccountKey",
+          "count": 87,
+          "severity": "warn",
+          "summary": "Key/FK column 'GLAccountKey' has 87 null/blank value(s).",
+          "samples": [
+            "<NULL>"
+          ]
+        },
+        {
+          "category": "whitespace_casing",
+          "file": "FactAPInvoices.csv",
+          "column": "DocumentType",
+          "count": 166,
+          "severity": "warn",
+          "summary": "Column 'DocumentType' has 162 whitespace defect(s) and 4 casing variant(s).",
+          "samples": [
+            "  Invoice ",
+            " Invoice",
+            "  Invoice "
+          ]
+        },
+        {
+          "category": "whitespace_casing",
+          "file": "FactAPInvoices.csv",
+          "column": "PaymentStatus",
+          "count": 201,
+          "severity": "warn",
+          "summary": "Column 'PaymentStatus' has 195 whitespace defect(s) and 6 casing variant(s).",
+          "samples": [
+            " Overdue",
+            "  Paid ",
+            "On  Hold"
+          ]
+        },
+        {
+          "category": "whitespace_casing",
+          "file": "FactAPInvoices.csv",
+          "column": "MatchStatus",
+          "count": 143,
+          "severity": "warn",
+          "summary": "Column 'MatchStatus' has 137 whitespace defect(s) and 6 casing variant(s).",
+          "samples": [
+            "  3-Way Matched ",
+            "3-Way  Matched",
+            "  Exception "
+          ]
+        },
+        {
+          "category": "stringified_numeric",
+          "file": "FactAPInvoices.csv",
+          "column": "LineAmount",
+          "count": 1777,
+          "severity": "warn",
+          "summary": "Column 'LineAmount' contains 1777 stringified numeric/currency value(s).",
+          "samples": [
+            "$1,449.00",
+            "USD 2,320.50",
+            "$2,303.00"
+          ]
+        },
+        {
+          "category": "negative_credit_note",
+          "file": "FactAPInvoices.csv",
+          "column": "LineAmount",
+          "count": 254,
+          "severity": "info",
+          "summary": "Column 'LineAmount' contains 254 negative/credit-note value(s).",
+          "samples": [
+            "-10893.03",
+            "-18760.50",
+            "USD -1818.30"
+          ]
+        },
+        {
+          "category": "stringified_numeric",
+          "file": "FactAPInvoices.csv",
+          "column": "TaxAmount",
+          "count": 1777,
+          "severity": "warn",
+          "summary": "Column 'TaxAmount' contains 1777 stringified numeric/currency value(s).",
+          "samples": [
+            "USD 72.45",
+            "+$116.03",
+            "$553.40"
+          ]
+        },
+        {
+          "category": "negative_credit_note",
+          "file": "FactAPInvoices.csv",
+          "column": "TaxAmount",
+          "count": 254,
+          "severity": "info",
+          "summary": "Column 'TaxAmount' contains 254 negative/credit-note value(s).",
+          "samples": [
+            "-544.65",
+            "($1,500.84)",
+            "-90.92"
+          ]
+        },
+        {
+          "category": "stringified_numeric",
+          "file": "FactAPInvoices.csv",
+          "column": "NetAmount",
+          "count": 1777,
+          "severity": "warn",
+          "summary": "Column 'NetAmount' contains 1777 stringified numeric/currency value(s).",
+          "samples": [
+            "+$1,521.45",
+            "USD 11,621.40",
+            "+$2,487.24"
+          ]
+        },
+        {
+          "category": "negative_credit_note",
+          "file": "FactAPInvoices.csv",
+          "column": "NetAmount",
+          "count": 254,
+          "severity": "info",
+          "summary": "Column 'NetAmount' contains 254 negative/credit-note value(s).",
+          "samples": [
+            "-11437.68",
+            "(20,261.34)",
+            "($1,909.22)"
+          ]
+        },
+        {
+          "category": "stringified_numeric",
+          "file": "FactAPInvoices.csv",
+          "column": "InvoiceHeaderTotal",
+          "count": 1769,
+          "severity": "warn",
+          "summary": "Column 'InvoiceHeaderTotal' contains 1769 stringified numeric/currency value(s).",
+          "samples": [
+            "$27,967.73",
+            "+$14,108.64",
+            "USD 26,594.41"
+          ]
+        },
+        {
+          "category": "negative_credit_note",
+          "file": "FactAPInvoices.csv",
+          "column": "InvoiceHeaderTotal",
+          "count": 254,
+          "severity": "info",
+          "summary": "Column 'InvoiceHeaderTotal' contains 254 negative/credit-note value(s).",
+          "samples": [
+            "-31699.02",
+            "USD -31699.02",
+            "(12,517.17)"
+          ]
+        },
+        {
+          "category": "stringified_numeric",
+          "file": "FactAPInvoices.csv",
+          "column": "EarlyPayDiscountRate",
+          "count": 1179,
+          "severity": "warn",
+          "summary": "Column 'EarlyPayDiscountRate' contains 1179 stringified numeric/currency value(s).",
+          "samples": [
+            "1.00%",
+            "1.50%",
+            "2.00%"
+          ]
+        },
+        {
+          "category": "grain_mismatch",
+          "file": "FactAPInvoices.csv",
+          "column": "InvoiceHeaderTotal",
+          "count": 1257,
+          "severity": "warn",
+          "summary": "Column 'InvoiceHeaderTotal' repeats identical values across 1257 multi-line 'InvoiceID' group(s) (potential header-vs-line grain mismatch).",
+          "samples": [
+            "$27,967.73",
+            "27967.73"
+          ]
+        },
+        {
+          "category": "null_or_orphan_fk",
+          "file": "FactAPInvoices.csv",
+          "column": "CostCenterKey",
+          "count": 88,
+          "severity": "warn",
+          "summary": "Column 'CostCenterKey' has 88 value(s) missing from candidate dimension keys.",
+          "samples": [
+            "9999"
+          ]
+        },
+        {
+          "category": "null_or_orphan_fk",
+          "file": "FactAPInvoices.csv",
+          "column": "ApproverKey",
+          "count": 87,
+          "severity": "warn",
+          "summary": "Column 'ApproverKey' has 87 value(s) missing from candidate dimension keys.",
+          "samples": [
+            "8888"
+          ]
+        }
+      ]
+    }
+  ],
+  "defects": [
+    {
+      "category": "whitespace_casing",
+      "file": "DimApprover.csv",
+      "column": "RoleTitle",
+      "count": 2,
+      "severity": "warn",
+      "summary": "Column 'RoleTitle' has 2 whitespace defect(s) and 0 casing variant(s).",
+      "samples": [
+        "VP  Finance NA",
+        "AP  Manager NA"
+      ]
+    },
+    {
+      "category": "negative_credit_note",
+      "file": "DimCostCenter.csv",
+      "column": "CostCenterKey",
+      "count": 1,
+      "severity": "info",
+      "summary": "Column 'CostCenterKey' contains 1 negative/credit-note value(s).",
+      "samples": [
+        "-1"
+      ]
+    },
+    {
+      "category": "whitespace_casing",
+      "file": "DimGLAccount.csv",
+      "column": "GLAccountName",
+      "count": 2,
+      "severity": "warn",
+      "summary": "Column 'GLAccountName' has 2 whitespace defect(s) and 0 casing variant(s).",
+      "samples": [
+        "Office  Leases & Utilities",
+        "  Demand Generation Media "
+      ]
+    },
+    {
+      "category": "whitespace_casing",
+      "file": "DimVendor.csv",
+      "column": "VendorName",
+      "count": 10,
+      "severity": "warn",
+      "summary": "Column 'VendorName' has 10 whitespace defect(s) and 0 casing variant(s).",
+      "samples": [
+        "Apex  Cloud Infrastructure",
+        "Helios  Cloud Security",
+        "Aurelia  ERP Extensions"
+      ]
+    },
+    {
+      "category": "mixed_date_formats",
+      "file": "FactAPBudget.csv",
+      "column": "PostingDate",
+      "count": 6912,
+      "severity": "warn",
+      "summary": "Column 'PostingDate' contains mixed/unparsed date formats: ['AMBIGUOUS_SLASH_DATE', 'ISO_YYYY_MM_DD', 'SLASH_YYYY_MM_DD', 'TEXT_MON_DATE']",
+      "samples": [
+        "2024-01-01",
+        "01/01/2024",
+        "2024/01/01"
+      ]
+    },
+    {
+      "category": "stringified_numeric",
+      "file": "FactAPBudget.csv",
+      "column": "BudgetAmount",
+      "count": 1728,
+      "severity": "warn",
+      "summary": "Column 'BudgetAmount' contains 1728 stringified numeric/currency value(s).",
+      "samples": [
+        "$6,501.00",
+        "+$5,735.00",
+        "USD 8,175.00"
+      ]
+    },
+    {
+      "category": "duplicate_rows",
+      "file": "FactAPInvoices.csv",
+      "column": null,
+      "count": 45,
+      "severity": "warn",
+      "summary": "45 exact duplicate row(s) detected.",
+      "samples": [
+        "InvoiceID=INV-2025-00004, LineNumber=1, PostingDate=2025-12-25, DueDate=01/24/2026, VendorKey=10, CostCenterKey=14, GLAccountKey=1, ApproverKey=4, DocumentType=Invoice, PaymentStatus=Paid, MatchStatus=3-Way Matched, Quantity=19, UnitPrice=495.50, LineAmount=9414.50, TaxAmount=470.73, NetAmount=9885.23, InvoiceHeaderTotal=26594.41, EarlyPayDiscountRate=0.0200, DaysToPay=48, IsPaidOnTime=0",
+        "InvoiceID=INV-2026-00035, LineNumber=2, PostingDate=2026-06-20, DueDate=07/20/2026, VendorKey=13, CostCenterKey=15, GLAccountKey=4, ApproverKey=4, DocumentType=Invoice, PaymentStatus=Paid, MatchStatus=3-Way Matched, Quantity=13, UnitPrice=730.50, LineAmount=9496.50, TaxAmount=759.72, NetAmount=10256.22, InvoiceHeaderTotal=17200.93, EarlyPayDiscountRate=0.0100, DaysToPay=41, IsPaidOnTime=0",
+        "InvoiceID=INV-2024-00067, LineNumber=1, PostingDate=2024-06-29, DueDate=07/29/2024, VendorKey=13, CostCenterKey=9, GLAccountKey=5, ApproverKey=7, DocumentType=Invoice, PaymentStatus=Paid, MatchStatus=3-Way Matched, Quantity=3, UnitPrice=1167.50, LineAmount=3502.50, TaxAmount=175.13, NetAmount=3677.63, InvoiceHeaderTotal=3677.63, EarlyPayDiscountRate=0.0100, DaysToPay=28, IsPaidOnTime=1"
+      ]
+    },
+    {
+      "category": "duplicate_keys",
+      "file": "FactAPInvoices.csv",
+      "column": "InvoiceID+LineNumber",
+      "count": 80,
+      "severity": "warn",
+      "summary": "80 duplicate business key(s) on (InvoiceID, LineNumber).",
+      "samples": [
+        "INV-2025-00004|1",
+        "INV-2026-00035|2",
+        "INV-2024-00067|1"
+      ]
+    },
+    {
+      "category": "mixed_date_formats",
+      "file": "FactAPInvoices.csv",
+      "column": "PostingDate",
+      "count": 3580,
+      "severity": "warn",
+      "summary": "Column 'PostingDate' contains mixed/unparsed date formats: ['AMBIGUOUS_SLASH_DATE', 'ISO_YYYY_MM_DD', 'SLASH_YYYY_MM_DD', 'TEXT_MON_DATE', 'US_MM_DD_YYYY_SLASH']",
+      "samples": [
+        "11/26/2026",
+        "01/11/2026",
+        "2026/01/11"
+      ]
+    },
+    {
+      "category": "mixed_date_formats",
+      "file": "FactAPInvoices.csv",
+      "column": "DueDate",
+      "count": 3580,
+      "severity": "warn",
+      "summary": "Column 'DueDate' contains mixed/unparsed date formats: ['AMBIGUOUS_SLASH_DATE', 'ISO_YYYY_MM_DD', 'SLASH_YYYY_MM_DD', 'TEXT_MON_DATE', 'US_MM_DD_YYYY_SLASH']",
+      "samples": [
+        "12/26/2026",
+        "2026/01/26",
+        "01/26/2026"
+      ]
+    },
+    {
+      "category": "null_or_orphan_fk",
+      "file": "FactAPInvoices.csv",
+      "column": "VendorKey",
+      "count": 88,
+      "severity": "warn",
+      "summary": "Key/FK column 'VendorKey' has 88 null/blank value(s).",
+      "samples": [
+        "<NULL>"
+      ]
+    },
+    {
+      "category": "null_or_orphan_fk",
+      "file": "FactAPInvoices.csv",
+      "column": "GLAccountKey",
+      "count": 87,
+      "severity": "warn",
+      "summary": "Key/FK column 'GLAccountKey' has 87 null/blank value(s).",
+      "samples": [
+        "<NULL>"
+      ]
+    },
+    {
+      "category": "whitespace_casing",
+      "file": "FactAPInvoices.csv",
+      "column": "DocumentType",
+      "count": 166,
+      "severity": "warn",
+      "summary": "Column 'DocumentType' has 162 whitespace defect(s) and 4 casing variant(s).",
+      "samples": [
+        "  Invoice ",
+        " Invoice",
+        "  Invoice "
+      ]
+    },
+    {
+      "category": "whitespace_casing",
+      "file": "FactAPInvoices.csv",
+      "column": "PaymentStatus",
+      "count": 201,
+      "severity": "warn",
+      "summary": "Column 'PaymentStatus' has 195 whitespace defect(s) and 6 casing variant(s).",
+      "samples": [
+        " Overdue",
+        "  Paid ",
+        "On  Hold"
+      ]
+    },
+    {
+      "category": "whitespace_casing",
+      "file": "FactAPInvoices.csv",
+      "column": "MatchStatus",
+      "count": 143,
+      "severity": "warn",
+      "summary": "Column 'MatchStatus' has 137 whitespace defect(s) and 6 casing variant(s).",
+      "samples": [
+        "  3-Way Matched ",
+        "3-Way  Matched",
+        "  Exception "
+      ]
+    },
+    {
+      "category": "stringified_numeric",
+      "file": "FactAPInvoices.csv",
+      "column": "LineAmount",
+      "count": 1777,
+      "severity": "warn",
+      "summary": "Column 'LineAmount' contains 1777 stringified numeric/currency value(s).",
+      "samples": [
+        "$1,449.00",
+        "USD 2,320.50",
+        "$2,303.00"
+      ]
+    },
+    {
+      "category": "negative_credit_note",
+      "file": "FactAPInvoices.csv",
+      "column": "LineAmount",
+      "count": 254,
+      "severity": "info",
+      "summary": "Column 'LineAmount' contains 254 negative/credit-note value(s).",
+      "samples": [
+        "-10893.03",
+        "-18760.50",
+        "USD -1818.30"
+      ]
+    },
+    {
+      "category": "stringified_numeric",
+      "file": "FactAPInvoices.csv",
+      "column": "TaxAmount",
+      "count": 1777,
+      "severity": "warn",
+      "summary": "Column 'TaxAmount' contains 1777 stringified numeric/currency value(s).",
+      "samples": [
+        "USD 72.45",
+        "+$116.03",
+        "$553.40"
+      ]
+    },
+    {
+      "category": "negative_credit_note",
+      "file": "FactAPInvoices.csv",
+      "column": "TaxAmount",
+      "count": 254,
+      "severity": "info",
+      "summary": "Column 'TaxAmount' contains 254 negative/credit-note value(s).",
+      "samples": [
+        "-544.65",
+        "($1,500.84)",
+        "-90.92"
+      ]
+    },
+    {
+      "category": "stringified_numeric",
+      "file": "FactAPInvoices.csv",
+      "column": "NetAmount",
+      "count": 1777,
+      "severity": "warn",
+      "summary": "Column 'NetAmount' contains 1777 stringified numeric/currency value(s).",
+      "samples": [
+        "+$1,521.45",
+        "USD 11,621.40",
+        "+$2,487.24"
+      ]
+    },
+    {
+      "category": "negative_credit_note",
+      "file": "FactAPInvoices.csv",
+      "column": "NetAmount",
+      "count": 254,
+      "severity": "info",
+      "summary": "Column 'NetAmount' contains 254 negative/credit-note value(s).",
+      "samples": [
+        "-11437.68",
+        "(20,261.34)",
+        "($1,909.22)"
+      ]
+    },
+    {
+      "category": "stringified_numeric",
+      "file": "FactAPInvoices.csv",
+      "column": "InvoiceHeaderTotal",
+      "count": 1769,
+      "severity": "warn",
+      "summary": "Column 'InvoiceHeaderTotal' contains 1769 stringified numeric/currency value(s).",
+      "samples": [
+        "$27,967.73",
+        "+$14,108.64",
+        "USD 26,594.41"
+      ]
+    },
+    {
+      "category": "negative_credit_note",
+      "file": "FactAPInvoices.csv",
+      "column": "InvoiceHeaderTotal",
+      "count": 254,
+      "severity": "info",
+      "summary": "Column 'InvoiceHeaderTotal' contains 254 negative/credit-note value(s).",
+      "samples": [
+        "-31699.02",
+        "USD -31699.02",
+        "(12,517.17)"
+      ]
+    },
+    {
+      "category": "stringified_numeric",
+      "file": "FactAPInvoices.csv",
+      "column": "EarlyPayDiscountRate",
+      "count": 1179,
+      "severity": "warn",
+      "summary": "Column 'EarlyPayDiscountRate' contains 1179 stringified numeric/currency value(s).",
+      "samples": [
+        "1.00%",
+        "1.50%",
+        "2.00%"
+      ]
+    },
+    {
+      "category": "grain_mismatch",
+      "file": "FactAPInvoices.csv",
+      "column": "InvoiceHeaderTotal",
+      "count": 1257,
+      "severity": "warn",
+      "summary": "Column 'InvoiceHeaderTotal' repeats identical values across 1257 multi-line 'InvoiceID' group(s) (potential header-vs-line grain mismatch).",
+      "samples": [
+        "$27,967.73",
+        "27967.73"
+      ]
+    },
+    {
+      "category": "null_or_orphan_fk",
+      "file": "FactAPInvoices.csv",
+      "column": "CostCenterKey",
+      "count": 88,
+      "severity": "warn",
+      "summary": "Column 'CostCenterKey' has 88 value(s) missing from candidate dimension keys.",
+      "samples": [
+        "9999"
+      ]
+    },
+    {
+      "category": "null_or_orphan_fk",
+      "file": "FactAPInvoices.csv",
+      "column": "ApproverKey",
+      "count": 87,
+      "severity": "warn",
+      "summary": "Column 'ApproverKey' has 87 value(s) missing from candidate dimension keys.",
+      "samples": [
+        "8888"
+      ]
+    }
+  ],
+  "proposed_decomposition": [
+    {
+      "source_file": "DimApprover.csv",
+      "proposed_role": "dimension",
+      "proposed_table_name": "DimApprover",
+      "candidate_keys": [
+        "ApproverKey",
+        "ApproverCode"
+      ],
+      "candidate_measures": [],
+      "candidate_date_columns": [],
+      "candidate_attributes": [
+        "ApproverName",
+        "RoleTitle",
+        "BusinessUnit",
+        "UserPrincipalName"
+      ]
+    },
+    {
+      "source_file": "DimCostCenter.csv",
+      "proposed_role": "dimension",
+      "proposed_table_name": "DimCostCenter",
+      "candidate_keys": [
+        "CostCenterKey",
+        "CostCenterCode",
+        "EntityCode"
+      ],
+      "candidate_measures": [
+        "CostCenterKey"
+      ],
+      "candidate_date_columns": [],
+      "candidate_attributes": [
+        "CostCenterName",
+        "BusinessUnit",
+        "Department"
+      ]
+    },
+    {
+      "source_file": "DimDate.csv",
+      "proposed_role": "date_dimension",
+      "proposed_table_name": "DimDate",
+      "candidate_keys": [
+        "DateKey"
+      ],
+      "candidate_measures": [],
+      "candidate_date_columns": [
+        "Date",
+        "MonthStart"
+      ],
+      "candidate_attributes": [
+        "Year",
+        "Quarter",
+        "QuarterNumber",
+        "MonthNumber",
+        "MonthName",
+        "YearMonth",
+        "YearMonthSort",
+        "DayOfWeek",
+        "IsWeekend"
+      ]
+    },
+    {
+      "source_file": "DimGLAccount.csv",
+      "proposed_role": "dimension",
+      "proposed_table_name": "DimGLAccount",
+      "candidate_keys": [
+        "GLAccountKey",
+        "GLAccountCode"
+      ],
+      "candidate_measures": [],
+      "candidate_date_columns": [],
+      "candidate_attributes": [
+        "GLAccountName",
+        "ExpenseGroup",
+        "AccountType"
+      ]
+    },
+    {
+      "source_file": "DimVendor.csv",
+      "proposed_role": "dimension",
+      "proposed_table_name": "DimVendor",
+      "candidate_keys": [
+        "VendorKey",
+        "VendorCode"
+      ],
+      "candidate_measures": [],
+      "candidate_date_columns": [],
+      "candidate_attributes": [
+        "VendorName",
+        "VendorCategory",
+        "PaymentTerms",
+        "Country",
+        "VendorTier"
+      ]
+    },
+    {
+      "source_file": "FactAPBudget.csv",
+      "proposed_role": "fact",
+      "proposed_table_name": "FactAPBudget",
+      "candidate_keys": [
+        "CostCenterKey",
+        "GLAccountKey"
+      ],
+      "candidate_measures": [
+        "CostCenterKey",
+        "BudgetAmount"
+      ],
+      "candidate_date_columns": [
+        "PostingDate"
+      ],
+      "candidate_attributes": []
+    },
+    {
+      "source_file": "FactAPInvoices.csv",
+      "proposed_role": "fact",
+      "proposed_table_name": "FactAPInvoices",
+      "candidate_keys": [
+        "InvoiceID",
+        "VendorKey",
+        "CostCenterKey",
+        "GLAccountKey",
+        "ApproverKey"
+      ],
+      "candidate_measures": [
+        "CostCenterKey",
+        "Quantity",
+        "UnitPrice",
+        "LineAmount",
+        "TaxAmount",
+        "NetAmount",
+        "InvoiceHeaderTotal",
+        "EarlyPayDiscountRate"
+      ],
+      "candidate_date_columns": [
+        "PostingDate",
+        "DueDate"
+      ],
+      "candidate_attributes": [
+        "LineNumber",
+        "DocumentType",
+        "PaymentStatus",
+        "MatchStatus",
+        "DaysToPay",
+        "IsPaidOnTime"
+      ]
+    }
+  ],
+  "policy_questions": [
+    {
+      "policy_key": "whitespace_casing_policy",
+      "category": "whitespace_casing",
+      "question": "Leading/trailing whitespace or inconsistent casing exists in attributes. Trim and standardize casing?",
+      "affected_files": [
+        "DimApprover.csv",
+        "DimGLAccount.csv",
+        "DimVendor.csv",
+        "FactAPInvoices.csv"
+      ],
+      "recommended_default": "Trim leading/trailing whitespace, collapse internal runs, and normalize canonical Title/Upper case."
+    },
+    {
+      "policy_key": "credit_note_sign_policy",
+      "category": "negative_credit_note",
+      "question": "Negative values / credit memos were detected in amount columns. Preserve signed amounts or split into Credit Memo measures?",
+      "affected_files": [
+        "DimCostCenter.csv",
+        "FactAPInvoices.csv"
+      ],
+      "recommended_default": "Preserve signed negative amounts and expose dedicated Credit Memo / Net Spend measures."
+    },
+    {
+      "policy_key": "date_parsing_policy",
+      "category": "mixed_date_formats",
+      "question": "Mixed or ambiguous date formats (e.g. MM/DD/YYYY vs DD/MM/YYYY) exist. Which locale takes precedence?",
+      "affected_files": [
+        "FactAPBudget.csv",
+        "FactAPInvoices.csv"
+      ],
+      "recommended_default": "Parse explicit ISO/text dates first; disambiguate slash dates using contract locale and output ISO YYYY-MM-DD."
+    },
+    {
+      "policy_key": "currency_numeric_policy",
+      "category": "stringified_numeric",
+      "question": "Stringified currency/percent/accounting-parentheses values exist. Normalize to Decimal with accounting parens negative?",
+      "affected_files": [
+        "FactAPBudget.csv",
+        "FactAPInvoices.csv"
+      ],
+      "recommended_default": "Strip currency symbols and commas, convert (amount) to -amount, and cast to Decimal."
+    },
+    {
+      "policy_key": "deduplication_policy",
+      "category": "duplicate_rows",
+      "question": "Exact duplicate rows were detected. Should staging drop exact duplicates and log them to quarantine?",
+      "affected_files": [
+        "FactAPInvoices.csv"
+      ],
+      "recommended_default": "Drop exact duplicate rows and emit them to quarantine so raw == staged + quarantine."
+    },
+    {
+      "policy_key": "key_uniqueness_policy",
+      "category": "duplicate_keys",
+      "question": "Duplicate business keys were detected. Keep first, keep latest, or quarantine colliding rows?",
+      "affected_files": [
+        "FactAPInvoices.csv"
+      ],
+      "recommended_default": "Keep deterministic first occurrence and quarantine conflicting duplicates."
+    },
+    {
+      "policy_key": "orphan_fk_policy",
+      "category": "null_or_orphan_fk",
+      "question": "Null or unmapped foreign keys were detected. Map to an explicit Unknown (-1) dimension member or quarantine?",
+      "affected_files": [
+        "FactAPInvoices.csv"
+      ],
+      "recommended_default": "Route unmapped/null dimension references to an explicit Unknown (-1) surrogate member."
+    },
+    {
+      "policy_key": "grain_resolution_policy",
+      "category": "grain_mismatch",
+      "question": "Potential grain mismatch (repeated header totals or mixed date grain) was detected. Confirm target fact grain.",
+      "affected_files": [
+        "FactAPInvoices.csv"
+      ],
+      "recommended_default": "Enforce atomic line-item grain for transactional facts and first-of-month DateKey for budget facts."
+    }
+  ],
+  "reconciliations": [
+    {
+      "table_name": "FactAPInvoices",
+      "raw_file": "data/finance_ap/raw/FactAPInvoices.csv",
+      "staged_file": "data/finance_ap/staged/FactAPInvoices.csv",
+      "quarantine_file": "data/finance_ap/quarantine/FactAPInvoices_quarantine.csv",
+      "raw_row_count": 3580,
+      "staged_row_count": 3500,
+      "quarantined_row_count": 80,
+      "deduplicated_row_count": 0,
+      "row_reconciled": true,
+      "amount_reconciliations": {
+        "LineAmount": {
+          "raw_column": "LineAmount",
+          "raw_total": "32246800.78",
+          "staged_total": "31562978.69",
+          "quarantine_total": "683822.09",
+          "diff": "0.00",
+          "reconciled": true
+        },
+        "TaxAmount": {
+          "raw_column": "TaxAmount",
+          "raw_total": "1986744.34",
+          "staged_total": "1944912.15",
+          "quarantine_total": "41832.19",
+          "diff": "0.00",
+          "reconciled": true
+        },
+        "NetAmount": {
+          "raw_column": "NetAmount",
+          "raw_total": "34233545.12",
+          "staged_total": "33507890.84",
+          "quarantine_total": "725654.28",
+          "diff": "0.00",
+          "reconciled": true
+        }
+      },
+      "staged_defects": [],
+      "orphan_fk_counts": {
+        "PostingDateKey": 0,
+        "VendorKey": 0,
+        "CostCenterKey": 0,
+        "GLAccountKey": 0,
+        "ApproverKey": 0
+      },
+      "passed": true
+    },
+    {
+      "table_name": "FactAPBudget",
+      "raw_file": "data/finance_ap/raw/FactAPBudget.csv",
+      "staged_file": "data/finance_ap/staged/FactAPBudget.csv",
+      "quarantine_file": null,
+      "raw_row_count": 6912,
+      "staged_row_count": 6912,
+      "quarantined_row_count": 0,
+      "deduplicated_row_count": 0,
+      "row_reconciled": true,
+      "amount_reconciliations": {
+        "BudgetAmount": {
+          "raw_column": "BudgetAmount",
+          "raw_total": "70556530.15",
+          "staged_total": "70556530.15",
+          "quarantine_total": "0",
+          "diff": "0.00",
+          "reconciled": true
+        }
+      },
+      "staged_defects": [],
+      "orphan_fk_counts": {
+        "PostingDateKey": 0,
+        "CostCenterKey": 0,
+        "GLAccountKey": 0
+      },
+      "passed": true
+    },
+    {
+      "table_name": "DimDate",
+      "raw_file": "data/finance_ap/raw/DimDate.csv",
+      "staged_file": "data/finance_ap/staged/DimDate.csv",
+      "quarantine_file": null,
+      "raw_row_count": 1096,
+      "staged_row_count": 1096,
+      "quarantined_row_count": 0,
+      "deduplicated_row_count": 0,
+      "row_reconciled": true,
+      "amount_reconciliations": {},
+      "staged_defects": [],
+      "orphan_fk_counts": {},
+      "passed": true
+    },
+    {
+      "table_name": "DimVendor",
+      "raw_file": "data/finance_ap/raw/DimVendor.csv",
+      "staged_file": "data/finance_ap/staged/DimVendor.csv",
+      "quarantine_file": null,
+      "raw_row_count": 41,
+      "staged_row_count": 41,
+      "quarantined_row_count": 0,
+      "deduplicated_row_count": 0,
+      "row_reconciled": true,
+      "amount_reconciliations": {},
+      "staged_defects": [],
+      "orphan_fk_counts": {},
+      "passed": true
+    },
+    {
+      "table_name": "DimCostCenter",
+      "raw_file": "data/finance_ap/raw/DimCostCenter.csv",
+      "staged_file": "data/finance_ap/staged/DimCostCenter.csv",
+      "quarantine_file": null,
+      "raw_row_count": 17,
+      "staged_row_count": 17,
+      "quarantined_row_count": 0,
+      "deduplicated_row_count": 0,
+      "row_reconciled": true,
+      "amount_reconciliations": {},
+      "staged_defects": [],
+      "orphan_fk_counts": {},
+      "passed": true
+    },
+    {
+      "table_name": "DimGLAccount",
+      "raw_file": "data/finance_ap/raw/DimGLAccount.csv",
+      "staged_file": "data/finance_ap/staged/DimGLAccount.csv",
+      "quarantine_file": null,
+      "raw_row_count": 13,
+      "staged_row_count": 13,
+      "quarantined_row_count": 0,
+      "deduplicated_row_count": 0,
+      "row_reconciled": true,
+      "amount_reconciliations": {},
+      "staged_defects": [],
+      "orphan_fk_counts": {},
+      "passed": true
+    },
+    {
+      "table_name": "DimApprover",
+      "raw_file": "data/finance_ap/raw/DimApprover.csv",
+      "staged_file": "data/finance_ap/staged/DimApprover.csv",
+      "quarantine_file": null,
+      "raw_row_count": 9,
+      "staged_row_count": 9,
+      "quarantined_row_count": 0,
+      "deduplicated_row_count": 0,
+      "row_reconciled": true,
+      "amount_reconciliations": {},
+      "staged_defects": [],
+      "orphan_fk_counts": {},
+      "passed": true
+    }
+  ]
+}

@@ -1,7 +1,9 @@
 # ADR-0005: Offline CI vs. Live Power BI Desktop Verification Split
 
-- **Status:** Accepted
+- **Status:** Accepted (extended to `G0`–`G7`, offline `G5` contract auditing, and `REQ-003` in Phases 7–11)
 - **Date:** 2026-11-26
+
+> **v2 Evolution Note:** `.github/workflows/bi-ci.yml` now validates `REQ-001`, `REQ-002`, and `REQ-003` across all `8` gates (`G0`–`G7`), running `bi-agent verify-data` (`G0`) on `ubuntu-latest` and offline TMDL RLS contract auditing inside `G5` (`--offline` still marks `G5` as `SKIP` for live ADOMD impersonation, while failing closed on missing roles or cross-fact leaks). Live Desktop runs execute all `8` gates (`G0`–`G7`).
 
 ## Context
 

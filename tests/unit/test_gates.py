@@ -252,6 +252,43 @@ def test_gate_g5_rls_fail_closed_verification(monkeypatch: pytest.MonkeyPatch) -
     assert pass_res.status == "PASS"
     assert pass_res.metrics["scenarios_tested"] == 5
 
+    # Verify explicit 0 counts are preserved for denied / unauthorized dynamic RLS rows
+    unauth_row = next(
+        m for m in pass_res.metrics["matrix"] if m["principal"] == "unauthorized.user@contoso.com"
+    )
+    assert unauth_row["fact_counts"] == {"FactSales": 0, "FactBudget": 0}
+
+    # Verify DAX query wraps COUNTROWS in COALESCE(..., 0) and missing/None counts fail closed
+    seen_queries: list[str] = []
+
+    def _mock_missing_col(
+        port: int,
+        dax_query: str,
+        config: ToolchainConfig,
+        repo: Path,
+        database: str = "",
+        roles: str = "",
+        effective_user_name: str = "",
+    ) -> DaxQueryResult:
+        seen_queries.append(dax_query)
+        if roles == "Dynamic_SalesRep":
+            return DaxQueryResult(
+                ok=True,
+                rows=[{"[TotalRevenue]": 0.0}],
+                row_count=1,
+            )
+        return _mock_rls(port, dax_query, config, repo, database, roles, effective_user_name)
+
+    monkeypatch.setattr(adomd_adapter, "execute_dax", _mock_missing_col)
+    missing_res = run_gate_g5(
+        req_path, gt_path, ToolchainConfig(), repo_root, port=55555, database="DB"
+    )
+    assert missing_res.status == "FAIL"
+    assert any("COALESCE(COUNTROWS('FactSales'), 0)" in q for q in seen_queries)
+    assert any("COALESCE(COUNTROWS('FactBudget'), 0)" in q for q in seen_queries)
+    missing_codes = {f.code for f in missing_res.findings}
+    assert {"G5_FAIL_OPEN_LEAK", "G5_CROSS_FACT_LEAK"}.issubset(missing_codes)
+
     # Simulate fail-open leak for unauthorized user (FactSales + FactBudget)
     def _mock_leak(
         port: int,

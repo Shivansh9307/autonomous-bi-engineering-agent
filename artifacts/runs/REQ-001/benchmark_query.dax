@@ -1,0 +1,8 @@
+EVALUATE
+SUMMARIZECOLUMNS(
+    'DimStore'[Region],
+    'DimDate'[Year],
+    "TotalRevenue", [Total Revenue],
+    "GrossMarginPct", [Gross Margin %],
+    "BudgetVariancePct", [Budget Variance %]
+)

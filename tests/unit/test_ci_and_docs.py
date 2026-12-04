@@ -2,6 +2,8 @@
 
 from __future__ import annotations
 
+import csv
+import json
 import re
 from pathlib import Path
 
@@ -165,3 +167,92 @@ def test_offline_relative_markdown_links_resolve() -> None:
                 broken.append(f"{md_path.relative_to(repo_root)} -> {target}")
 
     assert not broken, "Broken relative Markdown link(s):\n" + "\n".join(broken)
+
+
+def _parse_benchmark_avgs(csv_path: Path) -> tuple[float, float]:
+    cold_avg: float | None = None
+    warm_avg: float | None = None
+    with csv_path.open(encoding="utf-8", newline="") as fh:
+        for row in csv.reader(fh):
+            if len(row) >= 3 and row[1] == "Average":
+                if row[0] == "Cold":
+                    cold_avg = float(row[2])
+                elif row[0] == "Warm":
+                    warm_avg = float(row[2])
+    assert cold_avg is not None and warm_avg is not None, f"Missing summary rows in {csv_path}"
+    return cold_avg, warm_avg
+
+
+def test_docs_match_empirical_evidence_and_test_counts() -> None:
+    repo_root = find_repo_root(Path(__file__).resolve())
+    readme_text = (repo_root / "README.md").read_text(encoding="utf-8")
+    ops_text = (repo_root / "docs" / "OPERATIONS_AND_CLI.md").read_text(encoding="utf-8")
+    blueprint_text = (repo_root / "docs" / "PRODUCTIONISATION_BLUEPRINT.md").read_text(
+        encoding="utf-8"
+    )
+    walkthrough_text = (repo_root / "docs" / "WALKTHROUGH.md").read_text(encoding="utf-8")
+
+    # 1. Fault-injection test count matches active docs and no stale v1 counts remain
+    fi_src = (repo_root / "tests" / "fault_injection" / "test_fault_injection.py").read_text(
+        encoding="utf-8"
+    )
+    fi_count = len(re.findall(r"^def (test_fi\w+)\(", fi_src, flags=re.MULTILINE))
+    assert fi_count == 11
+    assert f"`{fi_count}` fail-closed fault-injection tests" in readme_text
+    assert f"`{fi_count}` fail-closed fault-injection tests" in ops_text
+    assert f"+ `{fi_count}` FI" in blueprint_text
+    assert f"`{fi_count}` real defects (`FI-01`" in walkthrough_text
+
+    for doc_name, text in (
+        ("README.md", readme_text),
+        ("docs/OPERATIONS_AND_CLI.md", ops_text),
+        ("docs/PRODUCTIONISATION_BLUEPRINT.md", blueprint_text),
+        ("docs/WALKTHROUGH.md", walkthrough_text),
+    ):
+        assert "7-Gate Matrix" not in text, f"Stale '7-Gate Matrix' in {doc_name}"
+        assert "9 FI" not in text, f"Stale '9 FI' in {doc_name}"
+
+    # 2. Committed REQ-002 & REQ-003 bundles are live PASS with explicit 0s (no N/A in G5)
+    for req_id, required_pass_gates in (
+        ("REQ-002", ("G1", "G2", "G3", "G4", "G5", "G6", "G7")),
+        ("REQ-003", ("G0", "G1", "G2", "G3", "G4", "G5", "G6", "G7")),
+    ):
+        run_dir = repo_root / "artifacts" / "runs" / req_id
+        bundle = json.loads((run_dir / "verification-report.json").read_text(encoding="utf-8"))
+        md_text = (run_dir / "verification-report.md").read_text(encoding="utf-8")
+        assert bundle["overall_status"] == "PASS", f"{req_id} bundle is not PASS"
+        gate_map = {g["gate_id"]: g["status"] for g in bundle["gates"]}
+        for gid in required_pass_gates:
+            assert gate_map.get(gid) == "PASS", f"{req_id} {gid} must be live PASS (got {gate_map})"
+        assert "| N/A |" not in md_text, f"{req_id} G5 table must render explicit 0, not N/A"
+        assert "C:\\Users\\" not in md_text, f"Local path leaked in {req_id} verification-report.md"
+
+    dp_md = (repo_root / "artifacts" / "runs" / "REQ-003" / "data-profile.md").read_text(
+        encoding="utf-8"
+    )
+    assert "C:\\Users\\" not in dp_md, "Local path leaked in REQ-003 data-profile.md"
+
+    # 3. Benchmark Cold/Warm averages cited in README.md match committed benchmark_results.csv
+    req2_cold, req2_warm = _parse_benchmark_avgs(
+        repo_root / "artifacts" / "runs" / "REQ-002" / "benchmark_results.csv"
+    )
+    m_req2 = re.search(
+        r"G4 DAX Benchmark Latency vs\. SLA:\*\* Cold `avg=([0-9.]+)ms`.*?"
+        r"Warm `avg=([0-9.]+)ms`",
+        readme_text,
+    )
+    assert m_req2 is not None, "Missing REQ-002 latency line in README.md"
+    assert abs(float(m_req2.group(1)) - req2_cold) <= 0.1
+    assert abs(float(m_req2.group(2)) - req2_warm) <= 0.1
+
+    req3_cold, req3_warm = _parse_benchmark_avgs(
+        repo_root / "artifacts" / "runs" / "REQ-003" / "benchmark_results.csv"
+    )
+    m_req3 = re.search(
+        r"67` live DAX assertions reconciled within `±0\.01` "
+        r"\(`Cold avg=([0-9.]+)ms`, `Warm avg=([0-9.]+)ms`\)",
+        readme_text,
+    )
+    assert m_req3 is not None, "Missing REQ-003 latency line in README.md"
+    assert abs(float(m_req3.group(1)) - req3_cold) <= 0.1
+    assert abs(float(m_req3.group(2)) - req3_warm) <= 0.1

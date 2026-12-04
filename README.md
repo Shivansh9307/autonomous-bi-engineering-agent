@@ -95,21 +95,22 @@ Read the complete 1-page architect blueprint: **[Microsoft Fabric Productionisat
 ## Verification Proof (`REQ-002`)
 
 <details>
-<summary>Latest Passing Verification Report Excerpt (REQ-002 — Live G1–G7 Evidence)</summary>
+<summary>Latest Passing Verification Report Excerpt (REQ-002 — Live G0–G7 Evidence)</summary>
 
-- **Overall Status:** `PASS` | **Git Branch:** `docs/portfolio-executive-polish` | **Artifacts:** `artifacts/runs/REQ-002/verification-report.md`, `artifacts/runs/REQ-002/verification-report.json` (`Staged Tree SHA` locked by final pre-commit `verify-all` prior to `bi-agent git-commit`)
+- **Overall Status:** `PASS` | **Git Branch:** `evidence/req-003-run` | **Artifacts:** [`artifacts/runs/REQ-002/verification-report.md`](artifacts/runs/REQ-002/verification-report.md), [`artifacts/runs/REQ-002/verification-report.json`](artifacts/runs/REQ-002/verification-report.json)
 
 | Gate | Name | Status | Duration (ms) | Summary |
 | :--- | :--- | :---: | ---: | :--- |
-| G1 | Design Contract | `PASS` | 12 | Validated 2 facts, 5 dims, 20 KPIs, 4 RLS roles |
-| G2 | PBIP & TMDL Structure | `PASS` | 1387 | PBIP clean and TE2 loaded 8 table(s) |
-| G3 | BPA & VertiPaq Audit | `PASS` | 6184 | BPA errors=0, warnings=0, vpax_ok=True |
-| G4 | Live DAX Reconciliation & Perf | `PASS` | 38172 | Reconciled 51 DAX assertion(s) within +/-0.01 |
-| G5 | Live RLS Impersonation | `PASS` | 14287 | Verified 7 RLS impersonation scenario(s) with zero leakage |
-| G6 | Report QA & Desktop Render | `PASS` | 91061 | pbir validate passed (4 screenshot(s)) |
-| G7 | Git Governance & Tree Binding | `PASS` | 162 | Branch `docs/portfolio-executive-polish` bound to staged `git write-tree` SHA |
+| G0 | Raw Data Profiling & Staging Reconciliation | `SKIP` | 25 | No messy-data staging contract configured; Gate G0 skipped. |
+| G1 | Design Contract | `PASS` | 26 | Validated 2 facts, 5 dims, 20 KPIs, 4 RLS roles |
+| G2 | PBIP & TMDL Structure | `PASS` | 1548 | PBIP clean and TE2 loaded 8 table(s) |
+| G3 | BPA & VertiPaq Audit | `PASS` | 6762 | BPA errors=0, warnings=0, vpax_ok=True |
+| G4 | Live DAX Reconciliation & Perf | `PASS` | 49659 | Reconciled 51 DAX assertion(s) within +/-0.01 |
+| G5 | Live RLS Impersonation | `PASS` | 14587 | Verified 7 RLS impersonation scenario(s) with zero leakage |
+| G6 | Report QA & Desktop Render | `PASS` | 20378 | pbir validate passed (4 screenshot(s)) |
+| G7 | Git Governance & Tree Binding | `PASS` | 158 | Branch `evidence/req-003-run` bound to staged `git write-tree` SHA |
 
-- **G4 DAX Benchmark Latency vs. SLA:** Cold `avg=7.0ms`, `max_cold_ms=7.0ms` (SLA `<= 1500ms`) | Warm `avg=3.3ms`, `max_warm_ms=4.0ms` (SLA `<= 500ms`) (`artifacts/runs/REQ-002/benchmark_results.csv`)
+- **G4 DAX Benchmark Latency vs. SLA:** Cold `avg=7.5ms`, `max_cold_ms=8.0ms` (SLA `<= 1500ms`) | Warm `avg=4.3ms`, `max_warm_ms=5.0ms` (SLA `<= 500ms`) ([`artifacts/runs/REQ-002/benchmark_results.csv`](artifacts/runs/REQ-002/benchmark_results.csv); `FuturePeriodCheck` N/A as actuals span full calendar through `20261231`)
 
 | Role | Principal | FactSales Rows | FactBudget Rows | Status |
 | :--- | :--- | ---: | ---: | :---: |
@@ -129,7 +130,7 @@ To prove the v2 verification engine is domain-agnostic, [`requirements/REQ-003-c
 
 - **Gate `G0` Messy Data Remediation:** Profiles `7` raw CSVs (`27` defect findings across all `8` defect classes: duplicate rows/keys, mixed `MM/DD/YYYY` + ISO dates, stringified currency & `"2.00%"` discount rates, negative credit memos, casing/whitespace drift, null/orphan FKs mapped to `-1 Unknown`, and repeated invoice header grain) and reconciles staged outputs + `80`-row quarantine (`$725,654.28` net) to `0.00` Decimal diff.
 - **Model & Report Scope:** `8` tables, `8` `1:*` `Single` relationships, `20` KPIs (`$33,507,890.84` Net AP Spend vs. `$70,556,530.15` Budget across `3,500` staged invoice lines / `1,500` distinct invoices), `4` fail-closed RLS roles (`BU_NorthAmerica`, `BU_Europe`, `BU_APAC`, `Dynamic_Approver`), and `3` PBIR pages (`24` visuals via `pbir` CLI).
-- **Live `G0`–`G7` Evidence:** `PASS` across all `8` gates (`0` skips) — BPA `0` errors / `0` warnings, VertiPaq `11,588` rows (`780,135` bytes), `67` live DAX assertions reconciled within `±0.01` (`Cold avg=16.0ms`, `Warm avg=13.7ms`), `8` RLS impersonation scenarios with zero cross-fact leakage, and `3` live Power BI Desktop PNG renders.
+- **Live `G0`–`G7` Evidence:** `PASS` across all `8` gates (`0` skipped gates; `FuturePeriodCheck` N/A as actuals span the full calendar through `20261231`) — BPA `0` errors / `0` warnings, VertiPaq `11,588` rows (`780,135` bytes), `67` live DAX assertions reconciled within `±0.01` (`Cold avg=7.5ms`, `Warm avg=7.3ms`), `8` RLS impersonation scenarios with zero cross-fact leakage (explicit `0` rows for denied/unauthorized principals), and `3` live Power BI Desktop PNG renders ([`artifacts/runs/REQ-003/verification-report.md`](artifacts/runs/REQ-003/verification-report.md)).
 
 ---
 
@@ -139,7 +140,7 @@ To prove the v2 verification engine is domain-agnostic, [`requirements/REQ-003-c
 | :--- | :--- | :--- |
 | [Fabric Productionisation Blueprint](docs/PRODUCTIONISATION_BLUEPRINT.md) | Cloud / BI Architects | Git Integration, Deployment Pipelines, Medallion Refresh/Direct Lake, SPN XMLA Gates, `ADR-0006` Hardening |
 | [Operations, Matrix & CLI Reference](docs/OPERATIONS_AND_CLI.md) | BI Engineers & Reviewers | 8-Gate Matrix (`G0`–`G7`), `pbi/EnterpriseSales` Inventory, Finance Safeguards, CLI, CI & IP Attribution |
-| [End-to-End Delivery Walkthrough](docs/WALKTHROUGH.md) | Technical Reviewers | Phase-by-phase build history, empirical live `REQ-002` evidence, and fault-injection design |
+| [End-to-End Delivery Walkthrough](docs/WALKTHROUGH.md) | Technical Reviewers | Phase 1–11 build history, empirical live `REQ-002` & `REQ-003` evidence, and `11` fault-injection tests |
 | [Architecture Decision Records](docs/adr/README.md) | Engineering Leads | `ADR-0001` through `ADR-0007` covering Gate `G0`, declarative contracts, PBIR CLI exclusivity, and RLS hardening |
-| [Master Plan](docs/PLAN.md) | Maintainers | Original 7-gate architecture and 3-window delivery cadence |
+| [Master Plan](docs/PLAN.md) | Maintainers | Original v1 (Phase 1–6 / 7-gate) architecture plan and 3-window delivery cadence |
 | [Phase State Checkpoint](docs/PHASE_STATE.md) | Maintainers & Agents | Concise live status checkpoint (`<= 60` lines) across Phases 1–11 |
