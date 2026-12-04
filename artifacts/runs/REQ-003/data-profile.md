@@ -1,7 +1,7 @@
 # Raw Data Profile & Reconciliation Report (REQ-003)
 
 - **Source Path:** `data\finance_ap\raw`
-- **Generated At:** `2026-11-27T12:46:27.403783+00:00`
+- **Generated At:** `2026-12-04T16:23:40.619990+00:00`
 - **Files Profiled:** `7`
 - **Defects Detected:** `27`
 

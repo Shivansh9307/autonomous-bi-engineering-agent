@@ -1041,7 +1041,7 @@ def generate_finance_ap_dataset(base_dir: Path, seed: int = SEED) -> dict[str, A
 
     gt_dir.mkdir(parents=True, exist_ok=True)
     (gt_dir / "defect_manifest.json").write_text(
-        json.dumps(manifest, indent=2) + "\n", encoding="utf-8"
+        json.dumps(manifest, indent=2) + "\n", encoding="utf-8", newline="\n"
     )
     return manifest
 

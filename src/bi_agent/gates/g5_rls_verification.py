@@ -144,7 +144,7 @@ def _build_rls_dax_query(
     kpi_assertions: list[RlsKpiAssertionSpec],
     scope_column: str = "",
 ) -> str:
-    row_lines = [f'    "Rows_{fact}", COUNTROWS(\'{fact}\')' for fact in fact_tables]
+    row_lines = [f'    "Rows_{fact}", COALESCE(COUNTROWS(\'{fact}\'), 0)' for fact in fact_tables]
     if scope_column:
         row_lines.append(
             f'    "ScopeValues", CONCATENATEX(VALUES({scope_column}), {scope_column}, ",")'
@@ -409,15 +409,15 @@ def _run_static_check(
 
     for fact_name in denied:
         actual_c = fact_counts.get(fact_name)
-        if actual_c is not None and actual_c != 0:
+        if actual_c is None or actual_c != 0:
             case_ok = False
             findings.append(
                 GateFinding(
                     severity="error",
                     code="G5_CROSS_FACT_LEAK",
                     message=(
-                        f"Role '{check.role}' saw {actual_c} '{fact_name}' rows "
-                        "(expected 0 via explicit deny)."
+                        f"Role '{check.role}' returned {actual_c!r} for denied '{fact_name}' "
+                        "row count (expected explicit 0 via explicit deny)."
                     ),
                 )
             )
@@ -546,15 +546,15 @@ def _run_dynamic_check(
                     base_ok = True
                     for idx, fn in enumerate(fact_tables):
                         cnt = base_counts[fn]
-                        if cnt is not None and cnt != 0:
+                        if cnt is None or cnt != 0:
                             base_ok = False
                             findings.append(
                                 GateFinding(
                                     severity="error",
                                     code="G5_FAIL_OPEN_LEAK" if idx == 0 else "G5_CROSS_FACT_LEAK",
                                     message=(
-                                        f"Local principal under role '{check.role}' saw "
-                                        f"{cnt} '{fn}' rows (must fail closed to 0)."
+                                        f"Local principal under role '{check.role}' returned "
+                                        f"{cnt!r} for '{fn}' row count (must fail closed to 0)."
                                     ),
                                 )
                             )
@@ -630,7 +630,7 @@ def _run_dynamic_check(
         if is_unauthorized:
             for idx, fn in enumerate(fact_tables):
                 act_c = fact_counts.get(fn)
-                if act_c is not None and act_c != 0:
+                if act_c is None or act_c != 0:
                     case_ok = False
                     findings.append(
                         GateFinding(
@@ -638,7 +638,7 @@ def _run_dynamic_check(
                             code="G5_FAIL_OPEN_LEAK" if idx == 0 else "G5_CROSS_FACT_LEAK",
                             message=(
                                 f"Unauthorized/unmapped principal '{upn}' under role "
-                                f"'{check.role}' saw {act_c} '{fn}' rows "
+                                f"'{check.role}' returned {act_c!r} for '{fn}' row count "
                                 "(must fail closed to 0)."
                             ),
                         )
@@ -646,15 +646,16 @@ def _run_dynamic_check(
         else:
             for fn in denied:
                 act_c = fact_counts.get(fn)
-                if act_c is not None and act_c != 0:
+                if act_c is None or act_c != 0:
                     case_ok = False
                     findings.append(
                         GateFinding(
                             severity="error",
                             code="G5_CROSS_FACT_LEAK",
                             message=(
-                                f"Principal '{upn}' under role '{check.role}' saw "
-                                f"{act_c} '{fn}' rows (expected 0 via explicit deny)."
+                                f"Principal '{upn}' under role '{check.role}' returned "
+                                f"{act_c!r} for denied '{fn}' row count "
+                                "(expected explicit 0 via explicit deny)."
                             ),
                         )
                     )

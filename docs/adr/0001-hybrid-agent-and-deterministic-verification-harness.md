@@ -1,7 +1,9 @@
 # ADR-0001: Hybrid Multi-Agent Orchestration & Deterministic Verification Harness
 
-- **Status:** Accepted
+- **Status:** Accepted (extended to 8 gates `G0`–`G7` by [ADR-0007](0007-gate-g0-data-profiling-and-domain-agnostic-contracts.md))
 - **Date:** 2026-11-26
+
+> **v2 Evolution Note:** Phase 10 ([ADR-0007](0007-gate-g0-data-profiling-and-domain-agnostic-contracts.md)) added pre-modeling Gate `G0` (`bi-agent profile-data` / `verify-data`), expanding the deterministic harness from `7` gates (`G1`–`G7`) to `8` contract-driven gates (`G0`–`G7`).
 
 ## Context
 

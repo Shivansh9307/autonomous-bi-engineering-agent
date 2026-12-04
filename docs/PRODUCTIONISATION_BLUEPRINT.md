@@ -7,7 +7,7 @@ This blueprint defines the enterprise promotion architecture for taking [`pbi/En
 ```mermaid
 flowchart LR
     feat["Feature Branch (PBIP / TMDL / PBIR)"]
-    pr["GitHub / ADO PR Offline CI (G1, G2, G3 BPA, G5 Contract, G6 pbir validate, Fault Injection)"]
+    pr["GitHub / ADO PR Offline CI (G0, G1, G2, G3 BPA, G5 Contract, G6 pbir validate, Fault Injection)"]
     dev["Fabric Git Integration (Dev Workspace)"]
     pipe1["Fabric Deployment Pipeline: Dev -> Test (DataFolder Param Swap + ADR-0006 Transform)"]
     spn["Headless Entra ID SPN XMLA Verification (G3 VPAX, G4 DAX & Perf, G5 Native EffectiveUserName)"]
@@ -58,7 +58,7 @@ Before promoting **Test → Prod**, an Entra ID Service Principal (SPN) authenti
 
 ## 5. `ADR-0006` Security Hardening, Governance & Post-Refresh Smoke Tests
 
-- **Mandatory `ADR-0006` Pre-Publish Transform:** Strip `CUSTOMDATA()` precedence from `Dynamic_SalesRep` prior to Test/Prod deployment per [ADR-0006](adr/0006-customdata-rls-testing-shim-and-service-hardening.md):
+- **Mandatory `ADR-0006` Pre-Publish Transform:** Strip `CUSTOMDATA()` precedence from `Dynamic_SalesRep` (and identically from `Dynamic_Approver` in [`pbi/CorporateFinanceAP`](../pbi/CorporateFinanceAP/CorporateFinanceAP.pbip)) prior to Test/Prod deployment per [ADR-0006](adr/0006-customdata-rls-testing-shim-and-service-hardening.md):
   - Production `DimSalesRep` expression: `'DimSalesRep'[UserPrincipalName] = USERPRINCIPALNAME ()`
   - Retained cross-fact deny expression: `tablePermission FactBudget = FALSE ()`
   - Closing `CUSTOMDATA()` prevents any Read/Build user connecting via XMLA or **Analyze in Excel** from spoofing another sales representative's UPN.
@@ -69,7 +69,7 @@ Before promoting **Test → Prod**, an Entra ID Service Principal (SPN) authenti
 
 | Stage | Trigger | Automated Check / Transform | Failure Action |
 | :--- | :--- | :--- | :--- |
-| **PR / Merge** | GitHub / ADO PR | `ruff`, `pytest` (unit + 9 FI), `verify-all --offline` (`G1`, `G2`, `G3` BPA, `G5` contract, `G6` `pbir validate`) | Block PR merge |
+| **PR / Merge** | GitHub / ADO PR | `ruff`, `pytest` (`45` unit + `11` FI), `verify-all --offline` (`G0`, `G1`, `G2`, `G3` BPA, `G5` contract, `G6` `pbir validate`) | Block PR merge |
 | **Dev → Test** | Pipeline Promote | Swap `DataFolder` -> `Test` endpoint; apply `ADR-0006` `USERPRINCIPALNAME()` transform | Abort promotion |
 | **Test Validation** | Post-Deploy SPN | XMLA `G3` VPAX + `G4` `51` DAX & cold/warm SLAs + `G5` native `EffectiveUserName` | Block Prod deploy |
 | **Prod Post-Refresh** | Refresh Webhook | Smoke test: fact row-count floors, Gross − Discount = Net identity, unmapped UPN `0` rows | Alert + Rollback tag |
@@ -80,6 +80,6 @@ Before promoting **Test → Prod**, an Entra ID Service Principal (SPN) authenti
 ## Related References
 
 - [Executive Overview & Showcase](../README.md)
-- [Operations, 7-Gate Matrix & CLI Reference](OPERATIONS_AND_CLI.md)
+- [Operations, 8-Gate Matrix & CLI Reference](OPERATIONS_AND_CLI.md)
 - [ADR-0005: Offline CI vs. Live Desktop Verification Split](adr/0005-offline-ci-versus-live-desktop-verification-split.md)
 - [ADR-0006: CUSTOMDATA() RLS Testing Shim & Service Hardening](adr/0006-customdata-rls-testing-shim-and-service-hardening.md)

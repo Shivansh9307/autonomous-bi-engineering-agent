@@ -1,16 +1,16 @@
 {
   "schema_version": "1.0",
   "req_id": "REQ-003",
-  "generated_at": "2026-11-27T12:48:08.060712+00:00",
-  "git_branch": "feat/req-003-messy-finance-ap",
-  "git_tree_sha": "66d9d9aa6973a06ca57236cfafedc00a27f45712",
+  "generated_at": "2026-12-04T16:24:58.059758+00:00",
+  "git_branch": "evidence/req-003-run",
+  "git_tree_sha": "ee223f197ba3d6aadd5db6ef18201c3754e74a27",
   "overall_status": "PASS",
   "gates": [
     {
       "gate_id": "G0",
       "name": "Raw Data Profiling & Staging Reconciliation",
       "status": "PASS",
-      "duration_ms": 1565,
+      "duration_ms": 908,
       "summary": "Profiled 7 raw file(s), reconciled 7 staged table(s) with 0 unresolved defects",
       "metrics": {
         "files_profiled": 7,
@@ -29,7 +29,7 @@
       "gate_id": "G1",
       "name": "Design Contract",
       "status": "PASS",
-      "duration_ms": 64,
+      "duration_ms": 37,
       "summary": "Validated 2 facts, 5 dims, 20 KPIs, 4 RLS roles",
       "metrics": {
         "req_id": "REQ-003",
@@ -63,7 +63,7 @@
       "gate_id": "G2",
       "name": "PBIP & TMDL Structure",
       "status": "PASS",
-      "duration_ms": 2575,
+      "duration_ms": 1499,
       "summary": "PBIP clean and TE2 loaded 8 table(s)",
       "metrics": {
         "pbip_errors": 0,
@@ -78,7 +78,7 @@
       "gate_id": "G3",
       "name": "BPA & VertiPaq Audit",
       "status": "PASS",
-      "duration_ms": 7583,
+      "duration_ms": 6225,
       "summary": "BPA errors=0, warnings=0, vpax_ok=True",
       "metrics": {
         "bpa_errors": 0,
@@ -133,7 +133,7 @@
       "gate_id": "G4",
       "name": "Live DAX Reconciliation & Perf",
       "status": "PASS",
-      "duration_ms": 52451,
+      "duration_ms": 38254,
       "summary": "Reconciled 67 DAX assertion(s) within +/-0.01",
       "metrics": {
         "assertions_checked": 67,
@@ -693,10 +693,10 @@
           "benchmark_skipped": false,
           "cold_budget_ms": 1500,
           "warm_budget_ms": 500,
-          "cold_avg_ms": 17.5,
-          "warm_avg_ms": 15.67,
-          "cold_max_ms": 19.0,
-          "warm_max_ms": 20.0
+          "cold_avg_ms": 7.5,
+          "warm_avg_ms": 7.33,
+          "cold_max_ms": 9.0,
+          "warm_max_ms": 10.0
         }
       },
       "findings": [
@@ -715,7 +715,7 @@
       "gate_id": "G5",
       "name": "Live RLS Impersonation",
       "status": "PASS",
-      "duration_ms": 21149,
+      "duration_ms": 16212,
       "summary": "Verified 8 RLS impersonation scenario(s) with zero leakage",
       "metrics": {
         "fact_tables": [
@@ -774,7 +774,10 @@
             "type": "dynamic",
             "principal": "<local_user>",
             "impersonation_mode": "local_upn_fail_closed",
-            "fact_counts": {},
+            "fact_counts": {
+              "FactAPInvoices": 0,
+              "FactAPBudget": 0
+            },
             "expected_fact_counts": {
               "FactAPInvoices": 0,
               "FactAPBudget": 0
@@ -788,7 +791,8 @@
             "principal": "claire.na@finco.example",
             "impersonation_mode": "custom_data_fallback",
             "fact_counts": {
-              "FactAPInvoices": 391
+              "FactAPInvoices": 391,
+              "FactAPBudget": 0
             },
             "expected_fact_counts": {
               "FactAPInvoices": 391,
@@ -805,7 +809,8 @@
             "principal": "diego.eu@finco.example",
             "impersonation_mode": "custom_data_fallback",
             "fact_counts": {
-              "FactAPInvoices": 458
+              "FactAPInvoices": 458,
+              "FactAPBudget": 0
             },
             "expected_fact_counts": {
               "FactAPInvoices": 458,
@@ -822,7 +827,8 @@
             "principal": "priya.apac@finco.example",
             "impersonation_mode": "custom_data_fallback",
             "fact_counts": {
-              "FactAPInvoices": 440
+              "FactAPInvoices": 440,
+              "FactAPBudget": 0
             },
             "expected_fact_counts": {
               "FactAPInvoices": 440,
@@ -838,7 +844,10 @@
             "type": "dynamic",
             "principal": "unauthorized.user@finco.example",
             "impersonation_mode": "custom_data_fallback",
-            "fact_counts": {},
+            "fact_counts": {
+              "FactAPInvoices": 0,
+              "FactAPBudget": 0
+            },
             "expected_fact_counts": {
               "FactAPInvoices": 0,
               "FactAPBudget": 0
@@ -857,7 +866,7 @@
       "gate_id": "G6",
       "name": "Report QA & Desktop Render",
       "status": "PASS",
-      "duration_ms": 15767,
+      "duration_ms": 14685,
       "summary": "pbir validate passed (3 screenshot(s))",
       "metrics": {
         "pbir_exit_code": 0,
@@ -872,17 +881,17 @@
         "screenshots": [
           {
             "path": "artifacts/runs/REQ-003/screenshots/AP Executive Overview.png",
-            "size_bytes": 103126,
+            "size_bytes": 107422,
             "page_name": "AP Executive Overview"
           },
           {
             "path": "artifacts/runs/REQ-003/screenshots/Cost Center & Controls.png",
-            "size_bytes": 98720,
+            "size_bytes": 103124,
             "page_name": "Cost Center & Controls"
           },
           {
             "path": "artifacts/runs/REQ-003/screenshots/Vendor & Credit Analysis.png",
-            "size_bytes": 99141,
+            "size_bytes": 103559,
             "page_name": "Vendor & Credit Analysis"
           }
         ]
@@ -898,13 +907,13 @@
       "gate_id": "G7",
       "name": "Git Governance & Tree Binding",
       "status": "PASS",
-      "duration_ms": 379,
-      "summary": "Branch 'feat/req-003-messy-finance-ap', tree=66d9d9aa69, staged=89 file(s)",
+      "duration_ms": 159,
+      "summary": "Branch 'evidence/req-003-run', tree=ee223f197b, staged=1 file(s)",
       "metrics": {
-        "branch": "feat/req-003-messy-finance-ap",
-        "staged_tree_sha": "66d9d9aa6973a06ca57236cfafedc00a27f45712",
-        "staged_file_count": 89,
-        "pbi_staged": true
+        "branch": "evidence/req-003-run",
+        "staged_tree_sha": "ee223f197ba3d6aadd5db6ef18201c3754e74a27",
+        "staged_file_count": 1,
+        "pbi_staged": false
       },
       "findings": [],
       "artifacts": []

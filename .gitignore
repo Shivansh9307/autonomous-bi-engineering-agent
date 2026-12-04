@@ -17,6 +17,10 @@ build/
 tmp/
 .pbir/
 artifacts/runs/*/*.vpax
+artifacts/runs/hook-audit.jsonl
+artifacts/runs/ad-hoc/
+artifacts/runs/*/fault-injection.log
+artifacts/runs/*/screenshots-preview/
 artifacts/handover-*.md
 
 # OS / Editor

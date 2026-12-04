@@ -1,7 +1,9 @@
 # ADR-0006: CUSTOMDATA() RLS Testing Shim & Power BI Service Hardening
 
-- **Status:** Accepted
+- **Status:** Accepted (also governs `Dynamic_Approver` in `pbi/CorporateFinanceAP` since Phase 11)
 - **Date:** 2026-11-26
+
+> **v2 Evolution Note:** The exact same `CUSTOMDATA()` local testing shim and mandatory pre-publish hardening rule apply to `Dynamic_Approver` (`pbi/CorporateFinanceAP/CorporateFinanceAP.SemanticModel/definition/roles/Dynamic_Approver.tmdl`), which must be rewritten to `'DimApprover'[UserPrincipalName] = USERPRINCIPALNAME ()` while retaining `tablePermission FactAPBudget = FALSE ()` before Fabric / Power BI Service publication.
 
 ## Context
 

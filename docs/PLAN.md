@@ -1,4 +1,6 @@
-# Autonomous BI Engineering Agent — Master Plan
+# Autonomous BI Engineering Agent — Original v1 Master Plan
+
+> **Historical Scope Note:** This document records the original v1 (Phases 1–6, 7-gate `G1`–`G7`) delivery plan. For the current v2 8-gate (`G0`–`G7`) domain-agnostic architecture and Phases 7–11 delivery status, see [ADR-0007](adr/0007-gate-g0-data-profiling-and-domain-agnostic-contracts.md), [OPERATIONS_AND_CLI.md](OPERATIONS_AND_CLI.md), and [PHASE_STATE.md](PHASE_STATE.md).
 
 ## Architecture
 Hybrid Antigravity multi-agent orchestration (`.agents/` skills, rules, hooks, `run_workflow`) backed by a deterministic Python verification harness (`src/bi_agent/`) and evidence-gated Git workflow.

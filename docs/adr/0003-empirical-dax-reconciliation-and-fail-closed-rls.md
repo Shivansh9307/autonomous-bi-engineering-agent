@@ -1,7 +1,9 @@
 # ADR-0003: Empirical DAX Ground-Truth Reconciliation & Fail-Closed RLS
 
-- **Status:** Accepted
+- **Status:** Accepted (amended by [ADR-0006](0006-customdata-rls-testing-shim-and-service-hardening.md) and [ADR-0007](0007-gate-g0-data-profiling-and-domain-agnostic-contracts.md))
 - **Date:** 2026-11-26
+
+> **v2 Evolution Note:** Phase 7 expanded `REQ-002` from `42` to `51` live DAX assertions (adding accounting tie-out, cross-grain `BLANK()`, and empty-context guards). Phase 10 ([ADR-0007](0007-gate-g0-data-profiling-and-domain-agnostic-contracts.md)) replaced hardcoded Python queries with declarative `verification:` contracts in `requirements/REQ-*.yaml`, removing the v1 trade-off of editing `g4_dax_reconciliation.py` per domain or KPI (proven by `REQ-003`'s `67` DAX assertions and `8` RLS scenarios). Phase 12 hardened Gate `G5` to wrap `COUNTROWS()` in `COALESCE(..., 0)` so fail-closed rows record explicit `0`s rather than `BLANK`/`N/A`.
 
 ## Context
 
